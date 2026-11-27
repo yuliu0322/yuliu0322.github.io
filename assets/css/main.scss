@@ -109,15 +109,49 @@ html {
   }
 
 /* Keep profile fixed on desktop */
+
 .sidebar.sticky {
   position: fixed !important;
   top: 5.5rem !important;
   left: max(1rem, calc((100vw - 1600px) / 2 + 1rem));
+
   width: var(--sidebar-width) !important;
   height: calc(100vh - 6rem) !important;
   max-height: none !important;
+
+  box-sizing: border-box;
+  padding: 1.25rem 0.8rem !important;
+
   overflow-y: auto !important;
   overflow-x: hidden !important;
+
+  border-radius: 12px;
+
+  background-color: #edf5fb;
+
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 180' preserveAspectRatio='none'%3E%3Cpath d='M0 70 C70 20 140 110 220 65 S290 20 320 40 V180 H0Z' fill='%23d5e8f6'/%3E%3Cpath d='M0 100 C80 50 150 140 230 95 S290 60 320 70 V180 H0Z' fill='%23b7d7ee'/%3E%3Cpath d='M0 135 C80 85 160 165 240 130 S290 100 320 110 V180 H0Z' fill='%2396c3e3'/%3E%3C/svg%3E"),
+    linear-gradient(
+      180deg,
+      #f0f7fc 0%,
+      #e7f2fa 100%
+    );
+
+  background-repeat: no-repeat;
+  background-position: center bottom, center;
+  background-size: 100% 150px, 100% 100%;
+}
+
+html[data-theme="dark"] .sidebar.sticky {
+  background-color: #182c40;
+
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 180' preserveAspectRatio='none'%3E%3Cpath d='M0 70 C70 20 140 110 220 65 S290 20 320 40 V180 H0Z' fill='%23263f58'/%3E%3Cpath d='M0 100 C80 50 150 140 230 95 S290 60 320 70 V180 H0Z' fill='%23304e69'/%3E%3Cpath d='M0 135 C80 85 160 165 240 130 S290 100 320 110 V180 H0Z' fill='%233c607e'/%3E%3C/svg%3E"),
+    linear-gradient(
+      180deg,
+      #182c40 0%,
+      #1c3349 100%
+    );
 }
 
   /* Remove profile-card background and border */
