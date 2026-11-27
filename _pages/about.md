@@ -95,32 +95,26 @@ redirect_from:
 }
 
 .home-section-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
   margin-bottom: 1.35rem;
 }
 
 .home-section-heading {
-  position: relative;
-  display: inline-block;
+  flex: 0 1 auto;
   margin: 0;
-  padding-bottom: 11px;
   color: var(--home-navy);
   font-size: 1.34rem;
   line-height: 1.35;
 }
 
-.home-section-heading::after {
+.home-section-header::after {
   content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 68px;
-  height: 3px;
-  border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    var(--home-gold),
-    #efc878
-  );
+  flex: 1;
+  min-width: 12px;
+  height: 1px;
+  background: var(--home-border);
 }
 
 
