@@ -78,7 +78,7 @@ html {
     --column-gap: clamp(1.25rem, 3vw, 2.5rem);
     --ocean-inset: max(1rem, calc((100vw - 1600px) / 2));
     --ocean-width: calc(var(--ocean-inset) + var(--sidebar-width) + var(--column-gap) / 2);
-    --ocean-color: #eaf4fa;
+    --ocean-color: #f0f6f8;
     --ocean-page: #fff;
   }
 
@@ -104,6 +104,8 @@ html {
     background: transparent !important;
   }
   .masthead {
+    border-bottom: 0 !important;
+    box-shadow: none !important;
     background: linear-gradient(to right, var(--ocean-color) var(--ocean-width), var(--ocean-page) var(--ocean-width)) !important;
   }
   .masthead__inner-wrap, .masthead__menu, #site-nav,
@@ -111,6 +113,16 @@ html {
   #site-nav .visible-links > li:first-child,
   #site-nav .site-title, #site-nav .site-title a {
     background: transparent !important;
+  }
+
+  /* Muted navigation selection */
+  html:not([data-theme="dark"]) #site-nav .visible-links a.active,
+  html:not([data-theme="dark"]) #site-nav .visible-links a[aria-current="page"],
+  html:not([data-theme="dark"]) #site-nav .visible-links li.active > a,
+  html:not([data-theme="dark"]) #site-nav .visible-links a.current {
+    background-color: #e8f2f5 !important;
+    color: #245d73 !important;
+    box-shadow: none !important;
   }
 
   /* Center header and main content */
