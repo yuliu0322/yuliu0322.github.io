@@ -74,8 +74,9 @@ author_profile: true
 
 .research-overview-visual {
   position: relative;
-  width: min(100%, 310px);
+  width: min(100%, 340px);
   aspect-ratio: 1;
+  container-type: inline-size;
   margin: auto;
   transform:
     perspective(900px)
@@ -204,10 +205,11 @@ author_profile: true
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.94);
   box-shadow: 0 6px 16px rgba(35, 55, 75, 0.08);
-  font-size: 0.69rem;
+  font-size: clamp(9px, 3.65cqw, 15px);
   font-weight: 700;
   line-height: 1.3;
   white-space: nowrap;
+  transform: translateX(var(--node-x, 0%));
   animation: research-node-float var(--float-time, 6.4s) ease-in-out infinite;
   transition: box-shadow 180ms ease, background-color 180ms ease;
   will-change: transform;
@@ -228,35 +230,63 @@ author_profile: true
   background: var(--node-color, var(--research-blue));
 }
 
+/* Central goal and four surrounding research areas */
+.research-overview-core {
+  position: absolute;
+  inset: 30%;
+  z-index: 3;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  border-radius: 50%;
+  border: 1px solid var(--research-green);
+  background: radial-gradient(circle at 30% 25%, var(--research-surface), rgba(101, 170, 145, 0.18)), var(--research-surface);
+  box-shadow: 0 0 0 5px rgba(72, 169, 197, 0.07), 0 8px 24px rgba(72, 169, 197, 0.12);
+  color: var(--research-ink);
+  font-size: clamp(10px, 4.65cqw, 17px);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.research-overview-links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 .research-overview-node--aquaculture {
-  top: 6%;
-  left: 3%;
+  top: 5%;
+  left: 50%;
+  --node-x: -50%;
   --node-color: var(--research-green);
   --float-time: 6.8s;
 }
 
-.research-overview-node--passive-cooling {
-  right: 4%;
-  bottom: 7%;
-  --node-color: var(--research-blue);
-  --float-time: 7.6s;
-  animation-delay: -1.4s;
+.research-overview-node--animal-health {
+  top: 22%;
+  right: 0;
+  --node-color: var(--research-gold);
+  --float-time: 7.1s;
+  animation-delay: -3.8s;
 }
 
-.research-overview-node--seafood-science {
-  bottom: 28%;
-  left: -6%;
+.research-overview-node--processing {
+  bottom: 5%;
+  left: 50%;
+  --node-x: -50%;
   --node-color: var(--research-purple);
   --float-time: 6.1s;
   animation-delay: -2.7s;
 }
 
-.research-overview-node--oral-delivery {
-  top: 32%;
-  right: -2%;
-  --node-color: var(--research-gold);
-  --float-time: 7.1s;
-  animation-delay: -3.8s;
+.research-overview-node--preservation {
+  top: 69%;
+  left: 0;
+  --node-color: var(--research-blue);
+  --float-time: 7.6s;
+  animation-delay: -1.4s;
 }
 
 .research-microsphere {
@@ -504,8 +534,8 @@ author_profile: true
 }
 
 @keyframes research-node-float {
-  0%, 100% { transform: translate3d(0, 0, 10px); }
-  50% { transform: translate3d(0, -7px, 18px); }
+  0%, 100% { transform: translate3d(var(--node-x, 0%), 0, 10px); }
+  50% { transform: translate3d(var(--node-x, 0%), -5px, 18px); }
 }
 
 @keyframes research-energy-spin {
@@ -646,12 +676,12 @@ html[data-theme="dark"] .research-topics li {
   }
 
   .research-overview-visual {
-    width: 250px;
+    width: min(100%, 250px);
   }
 
   .research-overview-node {
     padding: 6px 8px;
-    font-size: 0.61rem;
+    font-size: clamp(9px, 3.65cqw, 15px);
   }
 
   .research-section {
@@ -669,7 +699,7 @@ html[data-theme="dark"] .research-topics li {
 
 @media (max-width: 480px) {
   .research-overview-visual {
-    width: 215px;
+    width: min(100%, 215px);
   }
 }
 
@@ -843,7 +873,7 @@ html[data-theme="dark"] .research-topics li {
 To answer this question, my research focuses on understanding and improving aquatic food quality, from aquaculture production to post-harvest preservation. I first examined how environmental conditions shape the health, metabolism, and product quality of aquatic animals. Building on these findings, I am now developing disease-prevention strategies, including PLGA-based oral delivery systems for antigens and immunostimulants derived from probiotics. On the post-harvest side, I characterized how processing and storage affect seafood freshness, biochemical composition, and flavor, and I am developing bio-based passive cooling materials to extend shelf life without energy-intensive refrigeration. Together, this work seeks to deliver safer, fresher, and more sustainably produced food from farm to table.
         </p>
 </div>
-<div aria-label="Abstract visualization of four interconnected research areas" class="research-overview-visual" role="img">
+<div aria-label="Four research areas supporting seafood sustainability" class="research-overview-visual" role="img">
 <div class="research-overview-orbit"></div>
 <div class="research-overview-orbit-inner"></div>
 <div aria-hidden="true" class="research-ocean-current">
@@ -851,18 +881,16 @@ To answer this question, my research focuses on understanding and improving aqua
 <span class="research-ocean-wave research-ocean-wave--two"></span>
 <span class="research-ocean-wave research-ocean-wave--three"></span>
 </div>
-<div class="research-overview-node research-overview-node--aquaculture">
-  Seafood Sustainability
-</div>
-<div class="research-overview-node research-overview-node--oral-delivery">
-  Oral Delivery Systems
-</div>
-<div class="research-overview-node research-overview-node--seafood-science">
-  Seafood Processing &amp; Preservation
-</div>
-<div class="research-overview-node research-overview-node--passive-cooling">
-  Passive Cooling Materials
-</div>
+<svg class="research-overview-links" viewBox="0 0 100 100" aria-hidden="true">
+  <g fill="none" stroke="var(--research-blue)" stroke-opacity="0.32" stroke-width="0.4">
+    <path d="M50 50 L50 12 M50 50 L80 26 M50 50 L50 88 M50 50 L20 74"/>
+  </g>
+</svg>
+<div class="research-overview-core">Seafood<br>Sustainability</div>
+<div class="research-overview-node research-overview-node--aquaculture">Aquaculture Environment</div>
+<div class="research-overview-node research-overview-node--animal-health">Aquatic Animal Health</div>
+<div class="research-overview-node research-overview-node--processing">Seafood Processing</div>
+<div class="research-overview-node research-overview-node--preservation">Seafood Preservation</div>
 <span class="research-microsphere research-microsphere--one"></span>
 <span class="research-microsphere research-microsphere--two"></span>
 <span class="research-microsphere research-microsphere--three"></span>
