@@ -77,13 +77,6 @@ html {
     --sidebar-width: clamp(11.5rem, 22vw, 16rem);
     --column-gap: clamp(1.25rem, 3vw, 2.5rem);
     --layout-inset: max(1rem, calc((100vw - 1600px) / 2));
-    --profile-card-bg: #f0f6f9;
-    --profile-card-border: #dcebf2;
-  }
-
-  html[data-theme="dark"] {
-    --profile-card-bg: #192c3d;
-    --profile-card-border: #304657;
   }
 
   .masthead {
@@ -163,7 +156,7 @@ html {
   }
 
 
-  /* Profile card */
+  /* Profile content */
   .sidebar > div[itemscope] {
     display: flex !important;
     flex-direction: column;
@@ -180,9 +173,6 @@ html {
     padding: 16px !important;
     overflow: visible !important;
 
-    background: var(--profile-card-bg) !important;
-    border: 1px solid var(--profile-card-border) !important;
-    border-radius: 12px !important;
     clip-path: none !important;
     box-shadow: none !important;
   }
