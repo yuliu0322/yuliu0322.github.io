@@ -160,17 +160,18 @@ html {
   .sidebar > div[itemscope] {
     display: flex !important;
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
     position: static !important;
     isolation: auto !important;
     box-sizing: border-box;
 
     width: 100% !important;
+    max-width: 175px !important;
     height: auto !important;
     min-height: 0 !important;
 
     margin: 0 auto !important;
-    padding: 16px !important;
+    padding: 0 !important;
     overflow: visible !important;
 
     clip-path: none !important;
@@ -186,8 +187,9 @@ html {
   /* Profile photo */
 
   .author__avatar {
+    box-sizing: border-box !important;
     display: flex !important;
-    justify-content: center !important;
+    justify-content: flex-start !important;
     float: none !important;
     max-width: none !important;
     width: 100% !important;
@@ -196,11 +198,12 @@ html {
   }
 
   .author__avatar img {
+    box-sizing: border-box !important;
     display: block !important;
     width: 100% !important;
     float: none !important;
     max-width: 175px !important;
-    align-self: center;
+    align-self: flex-start;
     height: auto !important;
     margin: 0 auto !important;
     padding: 0 !important;
@@ -211,6 +214,7 @@ html {
   /* Profile text */
 
   .author__content {
+    box-sizing: border-box !important;
     display: block !important;
     width: 100% !important;
     max-width: 175px !important;
@@ -220,6 +224,8 @@ html {
   }
 
   .author__name {
+    margin-left: 0 !important;
+    padding-left: 0 !important;
     margin-top: 14px !important;
     margin-bottom: 8px !important;
     font-size: 1.25rem;
@@ -229,6 +235,8 @@ html {
   }
 
   .author__pronouns {
+    margin-left: 0 !important;
+    padding-left: 0 !important;
     margin-top: 0 !important;
     margin-bottom: 14px !important;
     font-size: 0.9rem;
@@ -239,6 +247,7 @@ html {
   /* Profile links */
 
   .author__urls-wrapper {
+    box-sizing: border-box !important;
     display: block !important;
     position: relative !important;
     width: 100% !important;
@@ -253,6 +262,7 @@ html {
   }
 
   .author__urls {
+    box-sizing: border-box !important;
     display: block !important;
     position: relative !important;
     inset: auto !important;
