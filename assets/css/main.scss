@@ -2,8 +2,7 @@
 ---
 
 /*
- * This file controls what is imported from /_sass.
- * The first two lines are required by Jekyll.
+ * Jekyll stylesheet
  */
 
 @import
@@ -79,59 +78,49 @@ html {
     --sidebar-width: clamp(11.5rem, 22vw, 16rem);
     --column-gap: clamp(1.25rem, 3vw, 2.5rem);
 
-    --layout-inset: max(
-      1rem,
-      calc((100vw - 1600px) / 2)
-    );
+    --profile-left: max(1rem, calc((100vw - 1600px) / 2));
 
-    --ocean-width: calc(
-      var(--layout-inset) +
-      var(--sidebar-width) +
-      var(--column-gap) / 2
-    );
+    --ocean-width: calc(var(--profile-left) + var(--sidebar-width) + var(--column-gap) / 2);
 
-    --ocean-background: #eaf4fa;
+    --ocean-color: #eaf4fa;
+    --wave-height: 120px;
 
-    --ocean-waves: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 85 C85 35 130 45 205 85 S335 125 400 35 V200 H0Z' fill='%23d6eaf5'/%3E%3Cpath d='M0 115 C90 65 155 85 230 120 S340 130 400 75 V200 H0Z' fill='%23beddee'/%3E%3Cpath d='M0 155 C85 105 155 125 230 155 S345 165 400 115 V200 H0Z' fill='%23a1cce4'/%3E%3C/svg%3E");
+    --ocean-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 160' preserveAspectRatio='none'%3E%3Cpath d='M0 65 C80 15 130 20 200 65 S320 110 400 20 V160 H0Z' fill='%23d6eaf5'/%3E%3Cpath d='M0 100 C80 45 145 55 215 95 S330 120 400 55 V160 H0Z' fill='%23beddee'/%3E%3Cpath d='M0 135 C80 90 150 100 225 130 S340 140 400 95 V160 H0Z' fill='%23a1cce4'/%3E%3C/svg%3E");
   }
 
 
-  /* Dark mode ocean palette */
+  /* Dark mode */
 
   html[data-theme="dark"] {
-    --ocean-background: #192c3d;
+    --ocean-color: #192c3d;
 
-    --ocean-waves: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 85 C85 35 130 45 205 85 S335 125 400 35 V200 H0Z' fill='%23243e53'/%3E%3Cpath d='M0 115 C90 65 155 85 230 120 S340 130 400 75 V200 H0Z' fill='%232e4c64'/%3E%3Cpath d='M0 155 C85 105 155 125 230 155 S345 165 400 115 V200 H0Z' fill='%23395e79'/%3E%3C/svg%3E");
+    --ocean-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 160' preserveAspectRatio='none'%3E%3Cpath d='M0 65 C80 15 130 20 200 65 S320 110 400 20 V160 H0Z' fill='%23243e53'/%3E%3Cpath d='M0 100 C80 45 145 55 215 95 S330 120 400 55 V160 H0Z' fill='%232e4c64'/%3E%3Cpath d='M0 135 C80 90 150 100 225 130 S340 140 400 95 V160 H0Z' fill='%23395e79'/%3E%3C/svg%3E");
   }
 
 
   /* ==================================================
-     Independent fixed ocean background
+     Full-height ocean background
      ================================================== */
 
   body {
-    position: relative;
-    isolation: isolate;
-  }
+    background-image:
+      var(--ocean-image),
+      linear-gradient(
+        to right,
+        var(--ocean-color) var(--ocean-width),
+        var(--global-bg-color) var(--ocean-width)
+      ) !important;
 
-  body::before {
-    content: "";
+    background-size:
+      var(--ocean-width) var(--wave-height),
+      100% 100% !important;
 
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    left: 0;
+    background-position:
+      left bottom,
+      left top !important;
 
-    width: var(--ocean-width);
-
-    background-color: var(--ocean-background);
-    background-image: var(--ocean-waves);
-    background-repeat: no-repeat;
-    background-position: center bottom;
-    background-size: 100% 120px;
-
-    pointer-events: none;
-    z-index: -1;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
   }
 
   .initial-content {
@@ -146,10 +135,8 @@ html {
   .masthead {
     background: linear-gradient(
       to right,
-      var(--ocean-background) 0,
-      var(--ocean-background) var(--ocean-width),
-      var(--global-bg-color) var(--ocean-width),
-      var(--global-bg-color) 100%
+      var(--ocean-color) var(--ocean-width),
+      var(--global-bg-color) var(--ocean-width)
     ) !important;
   }
 
@@ -189,12 +176,9 @@ html {
 
   .sidebar {
     grid-column: 1;
-
     width: 100% !important;
     max-width: none !important;
-
     float: none !important;
-
     padding: 0 !important;
     margin-top: 0 !important;
     margin-bottom: 0 !important;
@@ -206,20 +190,16 @@ html {
   }
 
 
-  /* Keep the original fixed profile */
+  /* Keep profile fixed */
 
   .sidebar.sticky {
     position: fixed !important;
-
     top: 5.5rem !important;
-    left: unquote("max(1rem, calc((100vw - 1600px) / 2 + 1rem))");
-    );
+    left: var(--profile-left);
 
     width: var(--sidebar-width) !important;
     height: calc(100vh - 6rem) !important;
     max-height: none !important;
-
-    padding: 0 !important;
 
     overflow-y: auto !important;
     overflow-x: hidden !important;
@@ -241,7 +221,6 @@ html {
     display: block !important;
     position: static !important;
     isolation: auto !important;
-
     box-sizing: border-box;
 
     width: min(100%, 220px) !important;
@@ -250,7 +229,6 @@ html {
 
     margin: 0 auto !important;
     padding: 0 !important;
-
     overflow: visible !important;
 
     background: transparent !important;
@@ -273,23 +251,18 @@ html {
 
   .author__avatar {
     display: block !important;
-
     width: 100% !important;
-
     margin: 0 auto !important;
     padding: 0 !important;
   }
 
   .author__avatar img {
     display: block !important;
-
     width: min(100%, 175px) !important;
     max-width: 100% !important;
     height: auto !important;
-
     margin: 0 auto !important;
     padding: 0 !important;
-
     transform: none !important;
     box-shadow: none !important;
   }
@@ -301,22 +274,17 @@ html {
 
   .author__content {
     display: block !important;
-
     width: 100% !important;
-
     margin: 0 !important;
     padding: 0 !important;
-
     text-align: left !important;
   }
 
   .author__name {
     margin-top: 14px !important;
     margin-bottom: 8px !important;
-
     font-size: 1.25rem;
     font-weight: 700;
-
     text-align: left !important;
     color: var(--global-text-color);
   }
@@ -324,9 +292,7 @@ html {
   .author__pronouns {
     margin-top: 0 !important;
     margin-bottom: 14px !important;
-
     font-size: 0.9rem;
-
     text-align: left !important;
     color: var(--global-text-color-light);
   }
@@ -339,9 +305,7 @@ html {
   .author__urls-wrapper {
     display: block !important;
     position: relative !important;
-
     width: 100% !important;
-
     margin: 0 !important;
     padding: 0 !important;
   }
@@ -353,16 +317,13 @@ html {
   .author__urls {
     display: block !important;
     position: relative !important;
-
     inset: auto !important;
 
     width: 100% !important;
-
     margin: 0 !important;
     padding: 0 !important;
 
     list-style: none !important;
-
     background: transparent !important;
     border: 0 !important;
     box-shadow: none !important;
@@ -375,25 +336,19 @@ html {
 
   .author__urls li {
     width: 100% !important;
-
     margin-bottom: 5px !important;
     padding: 0 !important;
-
     line-height: 1.45;
     text-align: left !important;
   }
 
   .author__urls a {
     display: block !important;
-
     width: 100% !important;
-
     margin: 0 !important;
     padding: 0 !important;
-
     line-height: 1.45;
     text-align: left !important;
-
     transform: none !important;
   }
 
@@ -405,13 +360,11 @@ html {
   .page,
   .archive {
     grid-column: 2;
-
     width: 100% !important;
     min-width: 0 !important;
     max-width: none !important;
 
     float: none !important;
-
     margin: 0 !important;
     padding: 0 !important;
   }
@@ -420,20 +373,12 @@ html {
     width: 100% !important;
     max-width: 900px !important;
   }
-}
 
 
-/* ==================================================
-   Navigation alignment
-   ================================================== */
-
-@media (min-width: 48em) {
+  /* Navigation alignment */
 
   #site-nav .visible-links > li:first-child {
-    width: calc(
-      var(--sidebar-width) + var(--column-gap)
-    ) !important;
-
+    width: calc(var(--sidebar-width) + var(--column-gap)) !important;
     padding-right: 0 !important;
   }
 
@@ -464,11 +409,7 @@ html {
   :root {
     --sidebar-width: clamp(16rem, 20vw, 20rem);
     --column-gap: 2rem;
-
-    --layout-inset: max(
-      4rem,
-      calc((100vw - 1600px) / 2)
-    );
+    --profile-left: max(4rem, calc((100vw - 1600px) / 2));
   }
 
   .masthead__inner-wrap,
@@ -480,10 +421,6 @@ html {
     margin-top: 0 !important;
   }
 
-  .sidebar.sticky {
- left: unquote("max(4rem, calc((100vw - 1600px) / 2 + 4rem))");
-  }
-
   .greedy-nav .visible-links a {
     margin-left: 0;
     margin-right: 1rem;
@@ -492,13 +429,13 @@ html {
 
 
 /* ==================================================
-   Short desktop screens
+   Compact desktop screens
    ================================================== */
 
-@media (min-width: 48em) and (max-height: 800px) {
+@media (min-width: 48em) and (max-height: 850px) {
 
-  body::before {
-    background-size: 100% 55px;
+  :root {
+    --wave-height: 65px;
   }
 }
 
@@ -516,12 +453,9 @@ html {
   #main {
     display: block !important;
     position: relative !important;
-
     width: 100% !important;
-
     padding-left: 1rem !important;
     padding-right: 1rem !important;
-
     overflow: visible !important;
   }
 
@@ -533,7 +467,6 @@ html {
     z-index: 100 !important;
 
     display: block !important;
-
     width: 100% !important;
     min-height: 4.5rem;
 
@@ -546,12 +479,9 @@ html {
 
   .sidebar.sticky {
     position: relative !important;
-
     top: auto !important;
-
     height: auto !important;
     max-height: none !important;
-
     overflow: visible !important;
   }
 
@@ -560,10 +490,7 @@ html {
     z-index: 101 !important;
 
     display: grid !important;
-
-    grid-template-columns:
-      54px minmax(0, 1fr) auto;
-
+    grid-template-columns: 54px minmax(0, 1fr) auto;
     align-items: center;
     column-gap: 0.75rem;
 
@@ -574,7 +501,6 @@ html {
     padding: 0 !important;
 
     overflow: visible !important;
-
     background: transparent !important;
     border: 0 !important;
     box-shadow: none !important;
@@ -591,17 +517,14 @@ html {
 
   .author__avatar {
     display: block !important;
-
     width: 54px !important;
     height: 54px !important;
-
     margin: 0 !important;
     padding: 0 !important;
   }
 
   .author__avatar img {
     display: block !important;
-
     width: 54px !important;
     height: 54px !important;
     max-width: none !important;
@@ -610,7 +533,6 @@ html {
     padding: 0 !important;
 
     object-fit: cover;
-
     transform: none !important;
     box-shadow: none !important;
   }
@@ -620,7 +542,6 @@ html {
 
   .author__content {
     display: block !important;
-
     min-width: 0 !important;
 
     margin: 0 !important;
@@ -629,14 +550,12 @@ html {
 
   .author__name {
     margin: 0 0 3px !important;
-
     font-size: 1.15rem !important;
     line-height: 1.15 !important;
   }
 
   .author__pronouns {
     margin: 0 !important;
-
     font-size: 0.9rem !important;
     line-height: 1.2 !important;
   }
@@ -649,7 +568,6 @@ html {
     z-index: 1000 !important;
 
     display: block !important;
-
     width: auto !important;
 
     margin: 0 !important;
@@ -662,7 +580,6 @@ html {
     z-index: 1002 !important;
 
     margin: 0 !important;
-
     white-space: nowrap;
   }
 
@@ -682,30 +599,23 @@ html {
     padding: 0.75rem !important;
 
     list-style: none !important;
-
     background: var(--global-bg-color) !important;
     border: 1px solid var(--global-border-color) !important;
     border-radius: 4px !important;
-
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22) !important;
   }
 
   .author__urls li {
     width: 100% !important;
-
     margin: 0 !important;
     padding: 0 !important;
-
     white-space: nowrap;
   }
 
   .author__urls a {
     display: block !important;
-
     width: 100% !important;
-
     padding: 0.35rem 0.25rem !important;
-
     white-space: nowrap;
   }
 
@@ -718,12 +628,10 @@ html {
     z-index: 1 !important;
 
     clear: both !important;
-
     width: 100% !important;
     min-width: 0 !important;
 
     float: none !important;
-
     margin: 0 !important;
     padding: 0 !important;
   }
