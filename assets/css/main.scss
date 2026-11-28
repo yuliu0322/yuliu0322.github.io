@@ -40,14 +40,15 @@
     "vendor/font-awesome/brands"
 ;
 
-/* Global */
 
-/* Hide the footer */
+/* ==================================================
+   Global
+   ================================================== */
+
 .page__footer {
   display: none !important;
 }
 
-/* Remove initial loading animations */
 .masthead,
 .initial-content,
 .sidebar,
@@ -59,26 +60,111 @@
   transition: none !important;
 }
 
-/* Website size at 100% browser zoom */
 html {
   font-size: 16px !important;
 }
 
-/* Remove the old profile animation element */
 .profile-animation {
   display: none !important;
 }
 
-/* Tablet and desktop: profile beside content */
+
+/* ==================================================
+   Tablet and desktop
+   ================================================== */
 
 @media (min-width: 48em) {
 
   :root {
     --sidebar-width: clamp(11.5rem, 22vw, 16rem);
     --column-gap: clamp(1.25rem, 3vw, 2.5rem);
+
+    --layout-inset: max(
+      1rem,
+      calc((100vw - 1600px) / 2)
+    );
+
+    --ocean-width: calc(
+      var(--layout-inset) +
+      var(--sidebar-width) +
+      var(--column-gap) / 2
+    );
+
+    --ocean-background: #eaf4fa;
+
+    --ocean-waves: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 85 C85 35 130 45 205 85 S335 125 400 35 V200 H0Z' fill='%23d6eaf5'/%3E%3Cpath d='M0 115 C90 65 155 85 230 120 S340 130 400 75 V200 H0Z' fill='%23beddee'/%3E%3Cpath d='M0 155 C85 105 155 125 230 155 S345 165 400 115 V200 H0Z' fill='%23a1cce4'/%3E%3C/svg%3E");
   }
 
-  /* Center header and main content */
+
+  /* Dark mode ocean palette */
+
+  html[data-theme="dark"] {
+    --ocean-background: #192c3d;
+
+    --ocean-waves: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 85 C85 35 130 45 205 85 S335 125 400 35 V200 H0Z' fill='%23243e53'/%3E%3Cpath d='M0 115 C90 65 155 85 230 120 S340 130 400 75 V200 H0Z' fill='%232e4c64'/%3E%3Cpath d='M0 155 C85 105 155 125 230 155 S345 165 400 115 V200 H0Z' fill='%23395e79'/%3E%3C/svg%3E");
+  }
+
+
+  /* ==================================================
+     Independent fixed ocean background
+     ================================================== */
+
+  body {
+    position: relative;
+    isolation: isolate;
+  }
+
+  body::before {
+    content: "";
+
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+
+    width: var(--ocean-width);
+
+    background-color: var(--ocean-background);
+    background-image: var(--ocean-waves);
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: 100% clamp(65px, 12vh, 140px);
+
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .initial-content {
+    background: transparent !important;
+  }
+
+
+  /* ==================================================
+     Navigation background
+     ================================================== */
+
+  .masthead {
+    background: linear-gradient(
+      to right,
+      var(--ocean-background) 0,
+      var(--ocean-background) var(--ocean-width),
+      var(--global-bg-color) var(--ocean-width),
+      var(--global-bg-color) 100%
+    ) !important;
+  }
+
+  .masthead__inner-wrap,
+  .masthead__menu,
+  .greedy-nav,
+  .greedy-nav .visible-links {
+    background: transparent !important;
+  }
+
+
+  /* ==================================================
+     Main layout
+     ================================================== */
+
   .masthead__inner-wrap,
   #main {
     width: calc(100% - 2rem) !important;
@@ -88,77 +174,76 @@ html {
     box-sizing: border-box;
   }
 
-  /* Two-column layout */
   #main {
     display: grid !important;
     grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
     column-gap: var(--column-gap);
     align-items: start;
+    background: transparent !important;
   }
 
-  /* Left profile column */
+
+  /* ==================================================
+     Left profile column
+     ================================================== */
 
   .sidebar {
     grid-column: 1;
+
     width: 100% !important;
     max-width: none !important;
+
     float: none !important;
+
     padding: 0 !important;
     margin-top: 0 !important;
     margin-bottom: 0 !important;
+
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
   }
 
-/* Keep profile fixed on desktop */
 
-.sidebar.sticky {
-  position: fixed !important;
-  top: 5.5rem !important;
-  left: max(1rem, calc((100vw - 1600px) / 2 + 1rem));
+  /* Keep the original fixed profile */
 
-  width: var(--sidebar-width) !important;
-  height: calc(100vh - 6rem) !important;
-  max-height: none !important;
+  .sidebar.sticky {
+    position: fixed !important;
 
-  box-sizing: border-box;
-  padding: 1.25rem 0.8rem !important;
-
-  overflow-y: auto !important;
-  overflow-x: hidden !important;
-
-  border-radius: 12px;
-
-  background-color: #edf5fb;
-
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 180' preserveAspectRatio='none'%3E%3Cpath d='M0 70 C70 20 140 110 220 65 S290 20 320 40 V180 H0Z' fill='%23d5e8f6'/%3E%3Cpath d='M0 100 C80 50 150 140 230 95 S290 60 320 70 V180 H0Z' fill='%23b7d7ee'/%3E%3Cpath d='M0 135 C80 85 160 165 240 130 S290 100 320 110 V180 H0Z' fill='%2396c3e3'/%3E%3C/svg%3E"),
-    linear-gradient(
-      180deg,
-      #f0f7fc 0%,
-      #e7f2fa 100%
+    top: 5.5rem !important;
+    left: max(
+      1rem,
+      calc((100vw - 1600px) / 2 + 1rem)
     );
 
-  background-repeat: no-repeat;
-  background-position: center bottom, center;
-  background-size: 100% 150px, 100% 100%;
-}
+    width: var(--sidebar-width) !important;
+    height: calc(100vh - 6rem) !important;
+    max-height: none !important;
 
-html[data-theme="dark"] .sidebar.sticky {
-  background-color: #182c40;
+    padding: 0 !important;
 
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 180' preserveAspectRatio='none'%3E%3Cpath d='M0 70 C70 20 140 110 220 65 S290 20 320 40 V180 H0Z' fill='%23263f58'/%3E%3Cpath d='M0 100 C80 50 150 140 230 95 S290 60 320 70 V180 H0Z' fill='%23304e69'/%3E%3Cpath d='M0 135 C80 85 160 165 240 130 S290 100 320 110 V180 H0Z' fill='%233c607e'/%3E%3C/svg%3E"),
-    linear-gradient(
-      180deg,
-      #182c40 0%,
-      #1c3349 100%
-    );
-}
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
 
-  /* Remove profile-card background and border */
+    background: transparent !important;
+
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .sidebar.sticky::-webkit-scrollbar {
+    display: none;
+  }
+
+
+  /* Profile container */
+
   .sidebar > div[itemscope] {
     display: block !important;
     position: static !important;
     isolation: auto !important;
+
     box-sizing: border-box;
 
     width: min(100%, 220px) !important;
@@ -167,6 +252,7 @@ html[data-theme="dark"] .sidebar.sticky {
 
     margin: 0 auto !important;
     padding: 0 !important;
+
     overflow: visible !important;
 
     background: transparent !important;
@@ -182,41 +268,57 @@ html[data-theme="dark"] .sidebar.sticky {
     display: none !important;
   }
 
-  /* Profile photo */
+
+  /* ==================================================
+     Profile photo
+     ================================================== */
 
   .author__avatar {
     display: block !important;
+
     width: 100% !important;
+
     margin: 0 auto !important;
     padding: 0 !important;
   }
 
   .author__avatar img {
     display: block !important;
+
     width: min(100%, 175px) !important;
     max-width: 100% !important;
     height: auto !important;
+
     margin: 0 auto !important;
     padding: 0 !important;
+
     transform: none !important;
     box-shadow: none !important;
   }
 
-  /* Profile text */
+
+  /* ==================================================
+     Profile text
+     ================================================== */
 
   .author__content {
     display: block !important;
+
     width: 100% !important;
+
     margin: 0 !important;
     padding: 0 !important;
+
     text-align: left !important;
   }
 
   .author__name {
     margin-top: 14px !important;
     margin-bottom: 8px !important;
+
     font-size: 1.25rem;
     font-weight: 700;
+
     text-align: left !important;
     color: var(--global-text-color);
   }
@@ -224,22 +326,28 @@ html[data-theme="dark"] .sidebar.sticky {
   .author__pronouns {
     margin-top: 0 !important;
     margin-bottom: 14px !important;
+
     font-size: 0.9rem;
+
     text-align: left !important;
     color: var(--global-text-color-light);
   }
 
-  /* Profile links */
+
+  /* ==================================================
+     Profile links
+     ================================================== */
 
   .author__urls-wrapper {
     display: block !important;
     position: relative !important;
+
     width: 100% !important;
+
     margin: 0 !important;
     padding: 0 !important;
   }
 
-  /* Do not show Follow button on tablet and desktop */
   .author__urls-wrapper button {
     display: none !important;
   }
@@ -247,13 +355,16 @@ html[data-theme="dark"] .sidebar.sticky {
   .author__urls {
     display: block !important;
     position: relative !important;
+
     inset: auto !important;
 
     width: 100% !important;
+
     margin: 0 !important;
     padding: 0 !important;
 
     list-style: none !important;
+
     background: transparent !important;
     border: 0 !important;
     box-shadow: none !important;
@@ -266,47 +377,65 @@ html[data-theme="dark"] .sidebar.sticky {
 
   .author__urls li {
     width: 100% !important;
+
     margin-bottom: 5px !important;
     padding: 0 !important;
+
     line-height: 1.45;
     text-align: left !important;
   }
 
   .author__urls a {
     display: block !important;
+
     width: 100% !important;
+
     margin: 0 !important;
     padding: 0 !important;
+
     line-height: 1.45;
     text-align: left !important;
+
     transform: none !important;
   }
 
-  /* Right content column */
+
+  /* ==================================================
+     Right content column
+     ================================================== */
 
   .page,
   .archive {
     grid-column: 2;
+
     width: 100% !important;
     min-width: 0 !important;
     max-width: none !important;
 
     float: none !important;
+
     margin: 0 !important;
     padding: 0 !important;
   }
 
-  /* Keep archive pages at a readable width */
   .layout--archive .page {
     width: 100% !important;
     max-width: 900px !important;
   }
 }
 
-/* Shared alignment for tablet and desktop nav */
-@media (min-width: 48em) and (max-width: 74.99em), (min-width: 75em) {
+
+/* ==================================================
+   Navigation alignment
+   ================================================== */
+
+@media (min-width: 48em) {
+
   #site-nav .visible-links > li:first-child {
-    width: calc(var(--sidebar-width) + var(--column-gap)) !important;
+    width: calc(
+      var(--sidebar-width) + var(--column-gap)
+    ) !important;
+
     padding-right: 0 !important;
   }
 
@@ -315,20 +444,33 @@ html[data-theme="dark"] .sidebar.sticky {
   }
 }
 
-/* Tablet links retain the theme's spacing except for Home */
+
+/* ==================================================
+   Tablet navigation
+   ================================================== */
+
 @media (min-width: 48em) and (max-width: 74.99em) {
+
   #site-nav .visible-links > li:nth-child(2) > a {
     margin-left: 0 !important;
   }
 }
 
-/* Large desktop */
+
+/* ==================================================
+   Large desktop
+   ================================================== */
 
 @media (min-width: 75em) {
 
   :root {
     --sidebar-width: clamp(16rem, 20vw, 20rem);
     --column-gap: 2rem;
+
+    --layout-inset: max(
+      4rem,
+      calc((100vw - 1600px) / 2)
+    );
   }
 
   .masthead__inner-wrap,
@@ -336,13 +478,16 @@ html[data-theme="dark"] .sidebar.sticky {
     width: calc(100% - 8rem) !important;
   }
 
-.sidebar {
-  margin-top: 0 !important;
-}
+  .sidebar {
+    margin-top: 0 !important;
+  }
 
-.sidebar.sticky {
-  left: max(4rem, calc((100vw - 1600px) / 2 + 4rem));
-}
+  .sidebar.sticky {
+    left: max(
+      4rem,
+      calc((100vw - 1600px) / 2 + 4rem)
+    );
+  }
 
   .greedy-nav .visible-links a {
     margin-left: 0;
@@ -350,11 +495,25 @@ html[data-theme="dark"] .sidebar.sticky {
   }
 }
 
-/* Phone: profile above content */
+
+/* ==================================================
+   Short desktop screens
+   ================================================== */
+
+@media (min-width: 48em) and (max-height: 800px) {
+
+  body::before {
+    background-size: 100% 55px;
+  }
+}
+
+
+/* ==================================================
+   Phone: profile above content
+   ================================================== */
 
 @media (max-width: 47.99em) {
 
-  /* The empty title cell must not reserve space in the mobile nav. */
   #site-nav .masthead__menu-item--lg {
     display: none !important;
   }
@@ -362,11 +521,15 @@ html[data-theme="dark"] .sidebar.sticky {
   #main {
     display: block !important;
     position: relative !important;
+
     width: 100% !important;
+
     padding-left: 1rem !important;
     padding-right: 1rem !important;
+
     overflow: visible !important;
   }
+
 
   /* Mobile profile row */
 
@@ -375,6 +538,7 @@ html[data-theme="dark"] .sidebar.sticky {
     z-index: 100 !important;
 
     display: block !important;
+
     width: 100% !important;
     min-height: 4.5rem;
 
@@ -387,9 +551,12 @@ html[data-theme="dark"] .sidebar.sticky {
 
   .sidebar.sticky {
     position: relative !important;
+
     top: auto !important;
+
     height: auto !important;
     max-height: none !important;
+
     overflow: visible !important;
   }
 
@@ -398,7 +565,10 @@ html[data-theme="dark"] .sidebar.sticky {
     z-index: 101 !important;
 
     display: grid !important;
-    grid-template-columns: 54px minmax(0, 1fr) auto;
+
+    grid-template-columns:
+      54px minmax(0, 1fr) auto;
+
     align-items: center;
     column-gap: 0.75rem;
 
@@ -409,6 +579,7 @@ html[data-theme="dark"] .sidebar.sticky {
     padding: 0 !important;
 
     overflow: visible !important;
+
     background: transparent !important;
     border: 0 !important;
     box-shadow: none !important;
@@ -420,18 +591,22 @@ html[data-theme="dark"] .sidebar.sticky {
     display: none !important;
   }
 
+
   /* Mobile photo */
 
   .author__avatar {
     display: block !important;
+
     width: 54px !important;
     height: 54px !important;
+
     margin: 0 !important;
     padding: 0 !important;
   }
 
   .author__avatar img {
     display: block !important;
+
     width: 54px !important;
     height: 54px !important;
     max-width: none !important;
@@ -440,14 +615,17 @@ html[data-theme="dark"] .sidebar.sticky {
     padding: 0 !important;
 
     object-fit: cover;
+
     transform: none !important;
     box-shadow: none !important;
   }
+
 
   /* Mobile name and pronouns */
 
   .author__content {
     display: block !important;
+
     min-width: 0 !important;
 
     margin: 0 !important;
@@ -456,15 +634,18 @@ html[data-theme="dark"] .sidebar.sticky {
 
   .author__name {
     margin: 0 0 3px !important;
+
     font-size: 1.15rem !important;
     line-height: 1.15 !important;
   }
 
   .author__pronouns {
     margin: 0 !important;
+
     font-size: 0.9rem !important;
     line-height: 1.2 !important;
   }
+
 
   /* Mobile follow button and menu */
 
@@ -473,6 +654,7 @@ html[data-theme="dark"] .sidebar.sticky {
     z-index: 1000 !important;
 
     display: block !important;
+
     width: auto !important;
 
     margin: 0 !important;
@@ -485,6 +667,7 @@ html[data-theme="dark"] .sidebar.sticky {
     z-index: 1002 !important;
 
     margin: 0 !important;
+
     white-space: nowrap;
   }
 
@@ -504,25 +687,33 @@ html[data-theme="dark"] .sidebar.sticky {
     padding: 0.75rem !important;
 
     list-style: none !important;
+
     background: var(--global-bg-color) !important;
     border: 1px solid var(--global-border-color) !important;
     border-radius: 4px !important;
+
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22) !important;
   }
 
   .author__urls li {
     width: 100% !important;
+
     margin: 0 !important;
     padding: 0 !important;
+
     white-space: nowrap;
   }
 
   .author__urls a {
     display: block !important;
+
     width: 100% !important;
+
     padding: 0.35rem 0.25rem !important;
+
     white-space: nowrap;
   }
+
 
   /* Mobile page content */
 
@@ -532,10 +723,12 @@ html[data-theme="dark"] .sidebar.sticky {
     z-index: 1 !important;
 
     clear: both !important;
+
     width: 100% !important;
     min-width: 0 !important;
 
     float: none !important;
+
     margin: 0 !important;
     padding: 0 !important;
   }
