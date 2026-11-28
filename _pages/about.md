@@ -109,14 +109,6 @@ redirect_from:
   line-height: 1.35;
 }
 
-.home-section-header::after {
-  content: "";
-  flex: 1;
-  min-width: 12px;
-  height: 1.25px;
-  background: #4da8c3;
-}
-
 
 /* ==================================================
    Current research
