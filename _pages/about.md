@@ -122,7 +122,7 @@ redirect_from:
 
 .home-research-item {
   min-width: 0;
-  background: var(--ocean-color);
+  background: #f0f7fa;
   border-radius: 12px;
   padding: 20px;
 }
