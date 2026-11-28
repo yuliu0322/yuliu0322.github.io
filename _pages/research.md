@@ -233,26 +233,16 @@ author_profile: true
 /* Central goal and four surrounding research areas */
 .research-overview-core {
   position: absolute;
-  inset: 30%;
-  z-index: 3;
+  inset: 39% 20%;
+  z-index: 2;
   display: grid;
   place-content: center;
   text-align: center;
-  border-radius: 50%;
-  border: 1px solid var(--research-green);
-  background: radial-gradient(circle at 30% 25%, var(--research-surface), rgba(101, 170, 145, 0.18)), var(--research-surface);
-  box-shadow: 0 0 0 5px rgba(72, 169, 197, 0.07), 0 8px 24px rgba(72, 169, 197, 0.12);
   color: var(--research-ink);
-  font-size: clamp(10px, 4.65cqw, 17px);
-  font-weight: 800;
-  line-height: 1.25;
-}
-
-.research-overview-links {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  font-size: clamp(13px, 1.15vw, 19px);
+  font-weight: 750;
+  line-height: 1.3;
+  letter-spacing: 0.015em;
   pointer-events: none;
 }
 
@@ -265,8 +255,8 @@ author_profile: true
 }
 
 .research-overview-node--animal-health {
-  top: 22%;
-  right: 0;
+  top: 29%;
+  right: -2%;
   --node-color: var(--research-gold);
   --float-time: 7.1s;
   animation-delay: -3.8s;
@@ -282,8 +272,8 @@ author_profile: true
 }
 
 .research-overview-node--preservation {
-  top: 69%;
-  left: 0;
+  top: 65%;
+  left: -3%;
   --node-color: var(--research-blue);
   --float-time: 7.6s;
   animation-delay: -1.4s;
@@ -881,11 +871,6 @@ To answer this question, my research focuses on understanding and improving aqua
 <span class="research-ocean-wave research-ocean-wave--two"></span>
 <span class="research-ocean-wave research-ocean-wave--three"></span>
 </div>
-<svg class="research-overview-links" viewBox="0 0 100 100" aria-hidden="true">
-  <g fill="none" stroke="var(--research-blue)" stroke-opacity="0.32" stroke-width="0.4">
-    <path d="M50 50 L50 12 M50 50 L80 26 M50 50 L50 88 M50 50 L20 74"/>
-  </g>
-</svg>
 <div class="research-overview-core">Seafood<br>Sustainability</div>
 <div class="research-overview-node research-overview-node--aquaculture">Aquaculture Environment</div>
 <div class="research-overview-node research-overview-node--animal-health">Aquatic Animal Health</div>
