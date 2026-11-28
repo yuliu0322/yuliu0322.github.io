@@ -113,7 +113,7 @@ redirect_from:
   content: "";
   flex: 1;
   min-width: 12px;
-  height: 1.5px;
+  height: 1.25px;
   background: #4da8c3;
 }
 
