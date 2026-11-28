@@ -76,37 +76,19 @@ html {
   :root {
     --sidebar-width: clamp(11.5rem, 22vw, 16rem);
     --column-gap: clamp(1.25rem, 3vw, 2.5rem);
-    --ocean-inset: max(1rem, calc((100vw - 1600px) / 2));
-    --ocean-width: calc(var(--ocean-inset) + var(--sidebar-width) + var(--column-gap) / 2);
-    --ocean-color: #dcebf5;
-    --ocean-page: #fff;
+    --profile-card-bg: #f0f6f9;
+    --profile-card-border: #dcebf2;
   }
 
   html[data-theme="dark"] {
-    --ocean-color: #192c3d;
-    --ocean-page: var(--global-bg-color, #19212b);
+    --profile-card-bg: #192c3d;
+    --profile-card-border: #304657;
   }
 
-  html::before {
-    content: "";
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: var(--ocean-width);
-    background-color: var(--ocean-color);
-    pointer-events: none;
-    z-index: -1;
-  }
-
-  html { isolation: isolate; }
-  body, .initial-content, #main, .sidebar {
-    background: transparent !important;
-  }
   .masthead {
     border-bottom: 0 !important;
     box-shadow: none !important;
-    background: linear-gradient(to right, var(--ocean-color) var(--ocean-width), var(--ocean-page) var(--ocean-width)) !important;
+    background: var(--global-bg-color) !important;
   }
 .masthead__inner-wrap, .masthead__menu, #site-nav,
 .greedy-nav, .greedy-nav .visible-links,
@@ -173,24 +155,24 @@ html {
 
   .sidebar.sticky::-webkit-scrollbar { display: none; }
 
-  /* Remove profile-card background and border */
+  /* Profile card */
   .sidebar > div[itemscope] {
     display: block !important;
     position: static !important;
     isolation: auto !important;
     box-sizing: border-box;
 
-    width: min(100%, 220px) !important;
+    width: min(100%, 252px) !important;
     height: auto !important;
     min-height: 0 !important;
 
     margin: 0 auto !important;
-    padding: 0 !important;
+    padding: 18px 14px !important;
     overflow: visible !important;
 
-    background: transparent !important;
-    border: 0 !important;
-    border-radius: 0 !important;
+    background: var(--profile-card-bg) !important;
+    border: 1px solid var(--profile-card-border) !important;
+    border-radius: 12px !important;
     clip-path: none !important;
     box-shadow: none !important;
   }
@@ -348,7 +330,6 @@ html {
   :root {
     --sidebar-width: clamp(16rem, 20vw, 20rem);
     --column-gap: 2rem;
-    --ocean-inset: max(4rem, calc((100vw - 1600px) / 2));
   }
 
   .masthead__inner-wrap,
