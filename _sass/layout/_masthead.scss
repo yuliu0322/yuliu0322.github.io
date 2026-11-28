@@ -15,14 +15,15 @@
           animation-delay: 0.15s;
   z-index: 20;
 
-  &::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    height: 1px;
-    background: var(--global-border-color);
-    width: 100%;
-  }
+&::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: var(--ocean-width, 0px);
+  right: 0;
+  height: 1px;
+  background: var(--global-border-color);
+}
 
 &__inner-wrap {
   @include container;
