@@ -2,7 +2,8 @@
 ---
 
 /*
- * Jekyll stylesheet
+ * This file controls what is imported from /_sass.
+ * The first two lines are required by Jekyll.
  */
 
 @import
@@ -39,15 +40,14 @@
     "vendor/font-awesome/brands"
 ;
 
+/* Global */
 
-/* ==================================================
-   Global
-   ================================================== */
-
+/* Hide the footer */
 .page__footer {
   display: none !important;
 }
 
+/* Remove initial loading animations */
 .masthead,
 .initial-content,
 .sidebar,
@@ -59,101 +59,61 @@
   transition: none !important;
 }
 
+/* Website size at 100% browser zoom */
 html {
   font-size: 16px !important;
 }
 
+/* Remove the old profile animation element */
 .profile-animation {
   display: none !important;
 }
 
-
-/* ==================================================
-   Tablet and desktop
-   ================================================== */
+/* Tablet and desktop: profile beside content */
 
 @media (min-width: 48em) {
 
   :root {
-    --sidebar-width: #{"clamp(11.5rem, 22vw, 16rem)"};
-    --column-gap: #{"clamp(1.25rem, 3vw, 2.5rem)"};
-
-    --profile-left: #{"max(1rem, calc((100vw - 1600px) / 2))"};
-
-    --ocean-width: calc(var(--profile-left) + var(--sidebar-width) + var(--column-gap) / 2);
-
+    --sidebar-width: clamp(11.5rem, 22vw, 16rem);
+    --column-gap: clamp(1.25rem, 3vw, 2.5rem);
+    --ocean-inset: max(1rem, calc((100vw - 1600px) / 2));
+    --ocean-width: calc(var(--ocean-inset) + var(--sidebar-width) + var(--column-gap) / 2);
     --ocean-color: #eaf4fa;
-    --wave-height: 120px;
-
+    --ocean-page: #fff;
   }
-
-
-  /* Dark mode */
 
   html[data-theme="dark"] {
     --ocean-color: #192c3d;
-
+    --ocean-page: var(--global-bg-color, #19212b);
   }
 
-
-  /* ==================================================
-     Full-height ocean background
-     ================================================== */
-
-  body {
-    background-image:
-      url("../images/ocean-wave.svg"),
-      linear-gradient(
-        to right,
-        var(--ocean-color) var(--ocean-width),
-        var(--global-bg-color, #ffffff) var(--ocean-width)
-      ) !important;
-
-    background-size:
-      var(--ocean-width) var(--wave-height),
-      100% 100% !important;
-
-    background-position:
-      left bottom,
-      left top !important;
-
-    background-repeat: no-repeat !important;
-    background-attachment: fixed !important;
+  html::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: var(--ocean-width);
+    background-color: var(--ocean-color);
+    pointer-events: none;
+    z-index: -1;
   }
 
-  html[data-theme="dark"] body {
-    background-image: url("../images/ocean-wave-dark.svg"), linear-gradient(to right, var(--ocean-color) var(--ocean-width), var(--global-bg-color, #19212b) var(--ocean-width)) !important;
-  }
-
-  .initial-content {
+  html { isolation: isolate; }
+  body, .initial-content, #main, .sidebar {
     background: transparent !important;
   }
-
-
-  /* ==================================================
-     Navigation background
-     ================================================== */
-
   .masthead {
-    background: linear-gradient(
-      to right,
-      var(--ocean-color) var(--ocean-width),
-      var(--global-bg-color, #ffffff) var(--ocean-width)
-    ) !important;
+    background: linear-gradient(to right, var(--ocean-color) var(--ocean-width), var(--ocean-page) var(--ocean-width)) !important;
   }
-
-  .masthead__inner-wrap,
-  .masthead__menu,
-  .greedy-nav,
-  .greedy-nav .visible-links {
+  .masthead__inner-wrap, .masthead__menu, #site-nav,
+  .greedy-nav, .greedy-nav .visible-links,
+  #site-nav .visible-links > li:first-child,
+  #site-nav .site-title, #site-nav .site-title a {
     background: transparent !important;
   }
 
-
-  /* ==================================================
-     Main layout
-     ================================================== */
-
+  /* Center header and main content */
   .masthead__inner-wrap,
   #main {
     width: calc(100% - 2rem) !important;
@@ -163,18 +123,15 @@ html {
     box-sizing: border-box;
   }
 
+  /* Two-column layout */
   #main {
     display: grid !important;
     grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
     column-gap: var(--column-gap);
     align-items: start;
-    background: transparent !important;
   }
 
-
-  /* ==================================================
-     Left profile column
-     ================================================== */
+  /* Left profile column */
 
   .sidebar {
     grid-column: 1;
@@ -184,48 +141,32 @@ html {
     padding: 0 !important;
     margin-top: 0 !important;
     margin-bottom: 0 !important;
-
-    background: transparent !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
   }
 
+/* Keep profile fixed on desktop */
+.sidebar.sticky {
+  position: fixed !important;
+  top: 5.5rem !important;
+  left: max(1rem, calc((100vw - 1600px) / 2 + 1rem));
+  width: var(--sidebar-width) !important;
+  height: calc(100vh - 6rem) !important;
+  max-height: none !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
 
-  /* Keep profile fixed */
+  .sidebar.sticky::-webkit-scrollbar { display: none; }
 
-  .sidebar.sticky {
-    position: fixed !important;
-    top: 5.5rem !important;
-    left: var(--profile-left);
-
-    width: var(--sidebar-width) !important;
-    height: calc(100vh - 6rem) !important;
-    max-height: none !important;
-
-    overflow-y: auto !important;
-    overflow-x: hidden !important;
-
-    background: transparent !important;
-
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
-
-  .sidebar.sticky::-webkit-scrollbar {
-    display: none;
-  }
-
-
-  /* Profile container */
-
+  /* Remove profile-card background and border */
   .sidebar > div[itemscope] {
     display: block !important;
     position: static !important;
     isolation: auto !important;
     box-sizing: border-box;
 
-    width: #{"min(100%, 220px)"} !important;
+    width: min(100%, 220px) !important;
     height: auto !important;
     min-height: 0 !important;
 
@@ -246,10 +187,7 @@ html {
     display: none !important;
   }
 
-
-  /* ==================================================
-     Profile photo
-     ================================================== */
+  /* Profile photo */
 
   .author__avatar {
     display: block !important;
@@ -260,7 +198,7 @@ html {
 
   .author__avatar img {
     display: block !important;
-    width: #{"min(100%, 175px)"} !important;
+    width: min(100%, 175px) !important;
     max-width: 100% !important;
     height: auto !important;
     margin: 0 auto !important;
@@ -269,10 +207,7 @@ html {
     box-shadow: none !important;
   }
 
-
-  /* ==================================================
-     Profile text
-     ================================================== */
+  /* Profile text */
 
   .author__content {
     display: block !important;
@@ -299,10 +234,7 @@ html {
     color: var(--global-text-color-light);
   }
 
-
-  /* ==================================================
-     Profile links
-     ================================================== */
+  /* Profile links */
 
   .author__urls-wrapper {
     display: block !important;
@@ -312,6 +244,7 @@ html {
     padding: 0 !important;
   }
 
+  /* Do not show Follow button on tablet and desktop */
   .author__urls-wrapper button {
     display: none !important;
   }
@@ -354,10 +287,7 @@ html {
     transform: none !important;
   }
 
-
-  /* ==================================================
-     Right content column
-     ================================================== */
+  /* Right content column */
 
   .page,
   .archive {
@@ -371,14 +301,15 @@ html {
     padding: 0 !important;
   }
 
+  /* Keep archive pages at a readable width */
   .layout--archive .page {
     width: 100% !important;
     max-width: 900px !important;
   }
+}
 
-
-  /* Navigation alignment */
-
+/* Shared alignment for tablet and desktop nav */
+@media (min-width: 48em) and (max-width: 74.99em), (min-width: 75em) {
   #site-nav .visible-links > li:first-child {
     width: calc(var(--sidebar-width) + var(--column-gap)) !important;
     padding-right: 0 !important;
@@ -389,29 +320,21 @@ html {
   }
 }
 
-
-/* ==================================================
-   Tablet navigation
-   ================================================== */
-
+/* Tablet links retain the theme's spacing except for Home */
 @media (min-width: 48em) and (max-width: 74.99em) {
-
   #site-nav .visible-links > li:nth-child(2) > a {
     margin-left: 0 !important;
   }
 }
 
-
-/* ==================================================
-   Large desktop
-   ================================================== */
+/* Large desktop */
 
 @media (min-width: 75em) {
 
   :root {
-    --sidebar-width: #{"clamp(16rem, 20vw, 20rem)"};
+    --sidebar-width: clamp(16rem, 20vw, 20rem);
     --column-gap: 2rem;
-    --profile-left: #{"max(4rem, calc((100vw - 1600px) / 2))"};
+    --ocean-inset: max(4rem, calc((100vw - 1600px) / 2));
   }
 
   .masthead__inner-wrap,
@@ -419,9 +342,13 @@ html {
     width: calc(100% - 8rem) !important;
   }
 
-  .sidebar {
-    margin-top: 0 !important;
-  }
+.sidebar {
+  margin-top: 0 !important;
+}
+
+.sidebar.sticky {
+  left: max(4rem, calc((100vw - 1600px) / 2 + 4rem));
+}
 
   .greedy-nav .visible-links a {
     margin-left: 0;
@@ -429,25 +356,11 @@ html {
   }
 }
 
-
-/* ==================================================
-   Compact desktop screens
-   ================================================== */
-
-@media (min-width: 48em) and (max-height: 850px) {
-
-  :root {
-    --wave-height: 95px;
-  }
-}
-
-
-/* ==================================================
-   Phone: profile above content
-   ================================================== */
+/* Phone: profile above content */
 
 @media (max-width: 47.99em) {
 
+  /* The empty title cell must not reserve space in the mobile nav. */
   #site-nav .masthead__menu-item--lg {
     display: none !important;
   }
@@ -460,7 +373,6 @@ html {
     padding-right: 1rem !important;
     overflow: visible !important;
   }
-
 
   /* Mobile profile row */
 
@@ -514,7 +426,6 @@ html {
     display: none !important;
   }
 
-
   /* Mobile photo */
 
   .author__avatar {
@@ -539,7 +450,6 @@ html {
     box-shadow: none !important;
   }
 
-
   /* Mobile name and pronouns */
 
   .author__content {
@@ -561,7 +471,6 @@ html {
     font-size: 0.9rem !important;
     line-height: 1.2 !important;
   }
-
 
   /* Mobile follow button and menu */
 
@@ -620,7 +529,6 @@ html {
     padding: 0.35rem 0.25rem !important;
     white-space: nowrap;
   }
-
 
   /* Mobile page content */
 
