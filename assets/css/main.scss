@@ -128,7 +128,7 @@ html {
     background-image: var(--ocean-waves);
     background-repeat: no-repeat;
     background-position: center bottom;
-    background-size: 100% clamp(65px, 12vh, 140px);
+    background-size: 100% 120px;
 
     pointer-events: none;
     z-index: -1;
@@ -212,9 +212,7 @@ html {
     position: fixed !important;
 
     top: 5.5rem !important;
-    left: max(
-      1rem,
-      calc((100vw - 1600px) / 2 + 1rem)
+    left: unquote("max(1rem, calc((100vw - 1600px) / 2 + 1rem))");
     );
 
     width: var(--sidebar-width) !important;
@@ -483,10 +481,7 @@ html {
   }
 
   .sidebar.sticky {
-    left: max(
-      4rem,
-      calc((100vw - 1600px) / 2 + 4rem)
-    );
+ left: unquote("max(4rem, calc((100vw - 1600px) / 2 + 4rem))");
   }
 
   .greedy-nav .visible-links a {
