@@ -154,22 +154,20 @@ html {
     width: var(--sidebar-width) !important;
     max-width: none !important;
     height: auto !important;
-    max-height: calc(100vh - 5.5rem) !important;
+    max-height: none !important;
     float: none !important;
     margin: 0 !important;
     padding: 0 !important;
     box-sizing: border-box;
-    overflow-y: auto !important;
-    overflow-x: hidden !important;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
+    overflow: visible !important;
   }
 
-  .sidebar::-webkit-scrollbar { display: none; }
 
   /* Profile card */
   .sidebar > div[itemscope] {
-    display: block !important;
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
     position: static !important;
     isolation: auto !important;
     box-sizing: border-box;
@@ -198,7 +196,10 @@ html {
   /* Profile photo */
 
   .author__avatar {
-    display: block !important;
+    display: flex !important;
+    justify-content: center !important;
+    float: none !important;
+    max-width: none !important;
     width: 100% !important;
     margin: 0 auto !important;
     padding: 0 !important;
@@ -209,6 +210,7 @@ html {
     width: 100% !important;
     float: none !important;
     max-width: 175px !important;
+    align-self: center;
     height: auto !important;
     margin: 0 auto !important;
     padding: 0 !important;
