@@ -75,17 +75,16 @@ html {
 @media (min-width: 48em) {
 
   :root {
-    --sidebar-width: clamp(11.5rem, 22vw, 16rem);
-    --column-gap: clamp(1.25rem, 3vw, 2.5rem);
+    --sidebar-width: #{"clamp(11.5rem, 22vw, 16rem)"};
+    --column-gap: #{"clamp(1.25rem, 3vw, 2.5rem)"};
 
-    --profile-left: max(1rem, calc((100vw - 1600px) / 2));
+    --profile-left: #{"max(1rem, calc((100vw - 1600px) / 2))"};
 
     --ocean-width: calc(var(--profile-left) + var(--sidebar-width) + var(--column-gap) / 2);
 
     --ocean-color: #eaf4fa;
     --wave-height: 120px;
 
-    --ocean-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 160' preserveAspectRatio='none'%3E%3Cpath d='M0 65 C80 15 130 20 200 65 S320 110 400 20 V160 H0Z' fill='%23d6eaf5'/%3E%3Cpath d='M0 100 C80 45 145 55 215 95 S330 120 400 55 V160 H0Z' fill='%23beddee'/%3E%3Cpath d='M0 135 C80 90 150 100 225 130 S340 140 400 95 V160 H0Z' fill='%23a1cce4'/%3E%3C/svg%3E");
   }
 
 
@@ -94,7 +93,6 @@ html {
   html[data-theme="dark"] {
     --ocean-color: #192c3d;
 
-    --ocean-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 160' preserveAspectRatio='none'%3E%3Cpath d='M0 65 C80 15 130 20 200 65 S320 110 400 20 V160 H0Z' fill='%23243e53'/%3E%3Cpath d='M0 100 C80 45 145 55 215 95 S330 120 400 55 V160 H0Z' fill='%232e4c64'/%3E%3Cpath d='M0 135 C80 90 150 100 225 130 S340 140 400 95 V160 H0Z' fill='%23395e79'/%3E%3C/svg%3E");
   }
 
 
@@ -104,11 +102,11 @@ html {
 
   body {
     background-image:
-      var(--ocean-image),
+      url("../images/ocean-wave.svg"),
       linear-gradient(
         to right,
         var(--ocean-color) var(--ocean-width),
-        var(--global-bg-color) var(--ocean-width)
+        var(--global-bg-color, #ffffff) var(--ocean-width)
       ) !important;
 
     background-size:
@@ -121,6 +119,10 @@ html {
 
     background-repeat: no-repeat !important;
     background-attachment: fixed !important;
+  }
+
+  html[data-theme="dark"] body {
+    background-image: url("../images/ocean-wave-dark.svg"), linear-gradient(to right, var(--ocean-color) var(--ocean-width), var(--global-bg-color, #19212b) var(--ocean-width)) !important;
   }
 
   .initial-content {
@@ -136,7 +138,7 @@ html {
     background: linear-gradient(
       to right,
       var(--ocean-color) var(--ocean-width),
-      var(--global-bg-color) var(--ocean-width)
+      var(--global-bg-color, #ffffff) var(--ocean-width)
     ) !important;
   }
 
@@ -223,7 +225,7 @@ html {
     isolation: auto !important;
     box-sizing: border-box;
 
-    width: min(100%, 220px) !important;
+    width: #{"min(100%, 220px)"} !important;
     height: auto !important;
     min-height: 0 !important;
 
@@ -258,7 +260,7 @@ html {
 
   .author__avatar img {
     display: block !important;
-    width: min(100%, 175px) !important;
+    width: #{"min(100%, 175px)"} !important;
     max-width: 100% !important;
     height: auto !important;
     margin: 0 auto !important;
@@ -407,9 +409,9 @@ html {
 @media (min-width: 75em) {
 
   :root {
-    --sidebar-width: clamp(16rem, 20vw, 20rem);
+    --sidebar-width: #{"clamp(16rem, 20vw, 20rem)"};
     --column-gap: 2rem;
-    --profile-left: max(4rem, calc((100vw - 1600px) / 2));
+    --profile-left: #{"max(4rem, calc((100vw - 1600px) / 2))"};
   }
 
   .masthead__inner-wrap,
@@ -435,7 +437,7 @@ html {
 @media (min-width: 48em) and (max-height: 850px) {
 
   :root {
-    --wave-height: 65px;
+    --wave-height: 95px;
   }
 }
 
