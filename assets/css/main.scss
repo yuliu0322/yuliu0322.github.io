@@ -108,12 +108,14 @@ html {
     box-shadow: none !important;
     background: linear-gradient(to right, var(--ocean-color) var(--ocean-width), var(--ocean-page) var(--ocean-width)) !important;
   }
-  .masthead__inner-wrap, .masthead__menu, #site-nav,
-  .greedy-nav, .greedy-nav .visible-links,
-  #site-nav .visible-links > li:first-child,
-  #site-nav .site-title, #site-nav .site-title a {
-    background: transparent !important;
-  }
+.masthead__inner-wrap, .masthead__menu, #site-nav,
+.greedy-nav, .greedy-nav .visible-links,
+#site-nav .visible-links > li:first-child,
+#site-nav .site-title, #site-nav .site-title a {
+  background: transparent !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
 
   /* Muted navigation selection */
   html:not([data-theme="dark"]) #site-nav .visible-links a.active,
