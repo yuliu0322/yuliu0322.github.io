@@ -122,6 +122,13 @@ redirect_from:
 
 .home-research-item {
   min-width: 0;
+  background: #f2f7fa;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+html[data-theme="dark"] .home-research-item {
+  background: #29343e;
 }
 
 .home-research-header {
