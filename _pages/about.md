@@ -386,7 +386,7 @@ html[data-theme="dark"] .home-welcome {
         <div class="home-research-tags">
           <span class="home-research-tag">PLGA-based Delivery</span>
           <span class="home-research-tag">Oral Vaccines</span>
-          <span class="home-research-tag">Functional Aquafeeds</span>
+          <span class="home-research-tag">Functional feeds</span>
         </div>
 
       </article>
