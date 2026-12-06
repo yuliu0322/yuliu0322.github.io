@@ -390,26 +390,37 @@ html[data-theme="dark"] .home-card-wave { opacity: .25; }
       </defs>
       <path d="M0 88 Q90 84 160 91 T290 80 Q370 68 500 82 L500 120H0Z" fill="url(#sea-depth)"/>
       <path d="M0 94 Q100 83 190 98 T350 91 T500 92 L500 108 Q400 99 320 107 T150 104Z" fill="url(#sea-fade)"/>
-      <!-- Small leaping fish and water ripples -->
+      <!-- Curved leaping fish -->
       <g fill="#6fa8c9" opacity=".85">
-        <g transform="translate(208 69) rotate(-32)">
-          <path d="M-12 0C-5-7 7-7 15 0C7 6-5 6-12 0L-21-6L-19 0L-21 6Z M-3-4L3-9L7-4Z"/>
-          <circle cx="10" cy="-1" r=".9" fill="#e6f2f7"/>
+        <g transform="translate(205 69) rotate(-12)">
+          <path d="M-15 14C-12 5-10-5 0-12C7-17 16-16 20-11C17-6 9-5 3-2C-4 2-8 9-10 15L-4 21L-14 19L-23 24L-20 14Z"/>
+          <path d="M-4-8Q-8-16 2-17L7-14M3-2Q8 5 13 3L10-5"/>
+          <circle cx="15" cy="-12" r="1" fill="#edf6fa"/>
+          <path d="M10-14Q7-10 10-7" fill="none" stroke="#edf6fa" stroke-width=".8" opacity=".8"/>
         </g>
-        <g transform="translate(265 53) rotate(24) scale(.65)">
-          <path d="M-12 0C-5-7 7-7 15 0C7 6-5 6-12 0L-21-6L-19 0L-21 6Z M-3-4L3-9L7-4Z"/>
-          <circle cx="10" cy="-1" r=".9" fill="#e6f2f7"/>
+        <g transform="translate(270 54) rotate(63) scale(.67)">
+          <path d="M-15 14C-12 5-10-5 0-12C7-17 16-16 20-11C17-6 9-5 3-2C-4 2-8 9-10 15L-4 21L-14 19L-23 24L-20 14Z"/>
+          <path d="M-4-8Q-8-16 2-17L7-14M3-2Q8 5 13 3L10-5"/>
+          <circle cx="15" cy="-12" r="1" fill="#edf6fa"/>
         </g>
       </g>
-      <g fill="none" stroke="#8ebfda" stroke-width="1.4" stroke-linecap="round" opacity=".75">
-        <path d="M184 88q8-3 17 0m-13 4q12-3 23 0M192 84l-4-5m9 3 1-6M278 83q9-3 18 0m-13 4q10-2 20 0M286 78l3-5"/>
+      <g fill="none" stroke="#8ebfda" stroke-width="1.2" stroke-linecap="round" opacity=".8">
+        <path d="M180 94q12-4 25 0m-20 4q14-3 26 0M190 88l-5-5m11 3 1-6M278 83q9-3 18 0m-13 4q10-2 20 0M286 78l3-5"/>
       </g>
-      <g transform="translate(335 15)" fill="#6fa8c9" stroke-linejoin="round">
-        <path d="M0 65 Q17 70 34 68 L91 65 82 79 Q42 85 12 77Z"/>
-        <path d="M28 64V49H57L68 64Z M58 55H74L80 65H65Z"/>
-        <path d="M35 65V12L38 12V65Z M37 16L68 27 67 29 37 19Z M36 23L15 65H13L34 23Z"/>
-        <path d="M33 53H43V59H33Z M47 53H55V59H47Z M64 58H71V62H64Z" fill="#e6f2f7"/>
-        <path d="M4 82Q20 78 34 82T62 82T91 81" fill="none" stroke="#edf6fa" stroke-width="2"/>
+      <!-- Coastal fishing vessel -->
+      <g transform="translate(335 15)" stroke-linejoin="round">
+        <path d="M0 65Q15 69 35 68L94 62Q88 74 78 79Q44 85 14 77Z" fill="#6fa8c9"/>
+        <path d="M9 71Q43 77 88 68" fill="none" stroke="#edf6fa" stroke-width="1.3" opacity=".85"/>
+        <path d="M29 65V48H58L70 65Z" fill="#82b3ce"/>
+        <path d="M26 48H60L63 51H26Z" fill="#6fa8c9"/>
+        <path d="M34 52H43V59H34Z M46 52H54L59 59H46Z" fill="#edf6fa"/>
+        <path d="M60 65V56H73L80 64Z" fill="#82b3ce"/>
+        <path d="M65 58H72L75 62H65Z" fill="#edf6fa"/>
+        <g fill="none" stroke="#6fa8c9" stroke-width="1.3" stroke-linecap="round">
+          <path d="M38 48V10M38 15L68 27M38 19L14 65M38 20L59 48M34 32H46M42 32V27M12 65V59H27M19 59V65M79 64V57L90 55M85 56V63"/>
+        </g>
+        <path d="M38 10Q45 10 49 14L38 16Z" fill="#82b3ce"/>
+        <path d="M4 82Q20 78 34 82T62 82T91 81M17 87Q40 84 67 86" fill="none" stroke="#edf6fa" stroke-width="1.6" stroke-linecap="round"/>
       </g>
       <path d="M425 16q9 -9 18 0q9 -9 18 0 M397 34q6 -6 12 0q6 -6 12 0" fill="none" stroke="#76adcb" stroke-width="2" stroke-linecap="round"/>
     </svg>
