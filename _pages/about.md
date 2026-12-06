@@ -130,7 +130,7 @@ redirect_from:
 .home-research-item {
   min-width: 0;
   background: linear-gradient(140deg, #eaf5fd, #cfe7f8);
-  border: 1px solid var(--home-border);
+  border: none;
   box-shadow: 0 10px 25px rgba(89,136,160,.08);
   border-radius: 12px;
   padding: 20px;
