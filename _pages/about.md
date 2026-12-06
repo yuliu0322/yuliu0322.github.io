@@ -507,7 +507,7 @@ html[data-theme="dark"] .home-seascape { opacity: .55; }
         </p>
 
         <div class="home-research-tags">
-          <span class="home-research-tag">PLGA-based Delivery</span>
+          <span class="home-research-tag">Delivery Systems</span>
           <span class="home-research-tag">Oral Vaccines</span>
           <span class="home-research-tag">Functional Feeds</span>
         </div>
