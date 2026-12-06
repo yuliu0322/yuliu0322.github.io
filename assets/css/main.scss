@@ -72,7 +72,7 @@ html {
 /* Ocean palette */
 html:not([data-theme="dark"]) {
   min-height: 100%;
-  background: radial-gradient(ellipse at 12% 0%, #e2eff5 0%, transparent 58%), linear-gradient(180deg, #f4f9fb, #f7fafc) fixed;
+  background: linear-gradient(110deg, #e7f1f5 0%, #f4f8fa 58%, #f7fafb 100%) fixed;
 
   body {
     min-height: 100vh;
@@ -80,15 +80,25 @@ html:not([data-theme="dark"]) {
   }
 
   .masthead {
-    background: rgba(244, 249, 251, .96) !important;
+    background: transparent !important;
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
     border-bottom: 0;
     box-shadow: none;
 
     &::after { display: none; }
   }
 
+  .masthead__inner-wrap,
+  .masthead__menu,
+  #site-nav,
   .masthead__menu-item,
-  .greedy-nav { background: transparent; }
+  .greedy-nav,
+  .greedy-nav .visible-links {
+    background: transparent;
+    border-bottom: 0;
+    box-shadow: none;
+  }
 
   #site-nav .masthead__menu-item.selected > a {
     background: #e2edf2;
