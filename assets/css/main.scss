@@ -72,20 +72,30 @@ html {
 /* Ocean palette */
 html:not([data-theme="dark"]) {
   min-height: 100%;
-  background: linear-gradient(155deg, #b8ddef 0%, #eaf5fb 27%, #f7fafc 58%, #edf6fa 100%) fixed;
+  background: radial-gradient(ellipse at 12% 0%, #e2eff5 0%, transparent 58%), linear-gradient(180deg, #f4f9fb, #f7fafc) fixed;
 
   body {
     min-height: 100vh;
     background: transparent;
   }
+
+  .masthead {
+    background: rgba(244, 249, 251, .96) !important;
+    border-bottom: 0;
+    box-shadow: none;
+
+    &::after { display: none; }
+  }
+
+  .masthead__menu-item,
+  .greedy-nav { background: transparent; }
+
+  #site-nav .masthead__menu-item.selected > a {
+    background: #e2edf2;
+    color: #36586b;
+  }
 }
-html:not([data-theme="dark"]) .masthead { background: #d4eaf6 !important; }
-html:not([data-theme="dark"]) .masthead,
-html:not([data-theme="dark"]) .masthead__menu-item,
-html:not([data-theme="dark"]) .greedy-nav {
-  background: #d4eaf6;
-}
-html[data-theme="dark"] .masthead { background: var(--global-bg-color) !important; }
+html[data-theme="dark"] .masthead { background: var(--global-bg-color); }
 html[data-theme="dark"] .sidebar > div[itemscope] { background: #303e49; }
 
 /* Tablet and desktop: profile beside content */
@@ -101,7 +111,6 @@ html[data-theme="dark"] .sidebar > div[itemscope] { background: #303e49; }
   .masthead {
     border-bottom: 0 !important;
     box-shadow: none !important;
-    background: var(--global-bg-color) !important;
 
     &::after {
       display: none;
@@ -115,16 +124,6 @@ html[data-theme="dark"] .sidebar > div[itemscope] { background: #303e49; }
   border-bottom: none !important;
   box-shadow: none !important;
 }
-
-  /* Muted navigation selection */
-  html:not([data-theme="dark"]) #site-nav .visible-links a.active,
-  html:not([data-theme="dark"]) #site-nav .visible-links a[aria-current="page"],
-  html:not([data-theme="dark"]) #site-nav .visible-links li.active > a,
-  html:not([data-theme="dark"]) #site-nav .visible-links a.current {
-    background-color: #e8f2f5 !important;
-    color: #245d73 !important;
-    box-shadow: none !important;
-  }
 
   /* Center header and main content */
   .masthead__inner-wrap,
