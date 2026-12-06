@@ -512,7 +512,7 @@ html[data-theme="dark"] .home-seascape { opacity: .55; }
           <span class="home-research-tag">Functional Feeds</span>
         </div>
 
-            <img class="home-card-art" alt="" aria-hidden="true" src="/images/seafood.webp">
+            <img class="home-card-art" alt="" aria-hidden="true" src="/images/seafood.png">
       </article>
 
             <!-- Passive cooling -->
