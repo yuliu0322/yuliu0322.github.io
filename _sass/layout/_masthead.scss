@@ -4,22 +4,45 @@
    ========================================================================== */
 
 .masthead {
-  position: sticky;
+  position: fixed;
+  background: var(--global-bg-color);
+  height: fit-content;
   top: 0;
   width: 100%;
-  z-index: 20;
-  background: #b9dff3;
 
-  &__inner-wrap {
-    max-width: 1700px;
-    margin: 0 auto;
-    padding: 1.25rem 5%;
-    font-family: Georgia, serif;
+  -webkit-animation: intro 0.3s both;
+          animation: intro 0.3s both;
+  -webkit-animation-delay: 0.15s;
+          animation-delay: 0.15s;
+  z-index: 20;
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: var(--ocean-width, 0px);
+    right: 0;
+    height: 1px;
+    background: var(--global-border-color);
   }
 
-  a {
-    color: #10284a;
-    text-decoration: none;
+  &__inner-wrap {
+    @include container;
+    @include clearfix;
+    padding: 0.5em 1em;
+    font-family: $sans-serif-narrow;
+
+    @include breakpoint($x-large) {
+      max-width: $x-large;
+    }
+
+    nav {
+      z-index: 10;
+    }
+
+    a {
+      text-decoration: none;
+    }
   }
 }
 
@@ -27,57 +50,29 @@
   ul {
     margin: 0;
     padding: 0;
-    list-style: none;
+    clear: both;
+    list-style-type: none;
   }
 }
 
 .masthead__menu-item {
+  background-color: var(--global-bg-color);
   display: block;
+  list-style-type: none;
   white-space: nowrap;
 
-  a {
-    padding: 0.6rem 0.85rem;
-    border-radius: 15px;
-    transition: background 0.2s ease;
-
-    &:hover {
-      background: rgba(255, 255, 255, 0.35);
-    }
-  }
-
   &--lg {
-    font-size: 1.6rem;
+    padding-right: 2em;
     font-weight: 700;
   }
-
-  &.selected a {
-    background: #328bb7;
-    color: #fff;
-  }
 }
 
-html[data-theme="dark"] {
-  .masthead {
-    background: #173449;
-
-    a {
-      color: #e3eff8;
-    }
-  }
-}
-
-@media (max-width: 900px) {
-  .masthead__inner-wrap {
-    padding: 0.75rem 4%;
-  }
-
-  .masthead__menu-item {
-    a {
-      padding: 0.5rem 0.65rem;
-    }
-
-    &--lg {
-      font-size: 1.3rem;
-    }
-  }
+.masthead__menu-item.selected a {
+  background-color: #52adc8;
+  color: #ffffff;
+  font-weight: 700;
+  border-radius: 6px;
+  border-bottom: none;
+  pointer-events: none;
+  cursor: default;
 }
