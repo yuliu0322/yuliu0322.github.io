@@ -523,7 +523,7 @@ html[data-theme="dark"] .home-seascape { opacity: .55; }
         </div>
 
         <p class="home-research-text">
-          Developing bio-based materials that provide electricity-free
+          Developing bio-based passive cooling materials that provide electricity-free
           temperature reduction for sustainable food preservation and
           cold-chain management.
         </p>
