@@ -355,7 +355,7 @@ html[data-theme="dark"] .home-beyond-layout { background: #29343e; }
   right: 0;
   top: -1.4rem;
   width: 38%;
-  height: 76px;
+  height: 90px;
   z-index: -1;
   pointer-events: none;
   opacity: .65;
@@ -385,22 +385,19 @@ html[data-theme="dark"] .home-card-wave { opacity: .25; }
   <section class="home-hero">
     <svg class="home-seascape" viewBox="0 0 500 120" aria-hidden="true" preserveAspectRatio="xMaxYMid meet">
       <defs>
-        <linearGradient id="sea-fade" x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stop-color="#8cb9ce" stop-opacity="0"/>
-          <stop offset=".55" stop-color="#8cb9ce" stop-opacity=".45"/>
-          <stop offset="1" stop-color="#8cb9ce" stop-opacity="0"/>
-        </linearGradient>
+        <linearGradient id="sea-fade"><stop stop-color="#8ebfda" stop-opacity="0"/><stop offset=".65" stop-color="#8ebfda" stop-opacity=".45"/><stop offset="1" stop-color="#8ebfda" stop-opacity=".1"/></linearGradient>
+        <linearGradient id="sea-depth" x2="0" y2="1"><stop stop-color="#8ebfda" stop-opacity=".4"/><stop offset="1" stop-color="#8ebfda" stop-opacity="0"/></linearGradient>
       </defs>
-      <g fill="none" stroke="url(#sea-fade)" stroke-width="2">
-        <path d="M0 94 C100 70 155 108 260 91 S410 70 500 90"/>
-        <path d="M0 105 C100 84 175 118 280 102 S420 87 500 102"/>
-        <path d="M0 116 C100 98 175 128 280 113 S420 100 500 113"/>
+      <path d="M0 88 Q90 84 160 91 T290 80 Q370 68 500 82 L500 120H0Z" fill="url(#sea-depth)"/>
+      <path d="M0 94 Q100 83 190 98 T350 91 T500 92 L500 108 Q400 99 320 107 T150 104Z" fill="url(#sea-fade)"/>
+      <g transform="translate(335 15)" fill="#6fa8c9" stroke-linejoin="round">
+        <path d="M0 65 Q17 70 34 68 L91 65 82 79 Q42 85 12 77Z"/>
+        <path d="M28 64V49H57L68 64Z M58 55H74L80 65H65Z"/>
+        <path d="M35 65V12L38 12V65Z M37 16L68 27 67 29 37 19Z M36 23L15 65H13L34 23Z"/>
+        <path d="M33 53H43V59H33Z M47 53H55V59H47Z M64 58H71V62H64Z" fill="#e6f2f7"/>
+        <path d="M4 82Q20 78 34 82T62 82T91 81" fill="none" stroke="#edf6fa" stroke-width="2"/>
       </g>
-      <g transform="translate(365 12)" fill="none" stroke="#779eaf" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M0 65 Q30 70 65 62 Q52 79 15 76Z M31 3V65 M28 9 Q16 38 5 58 Q17 54 28 57Z M35 17 Q47 37 57 57 Q45 54 35 58Z"/>
-        <path d="M-8 83 Q22 88 67 80" opacity=".5"/>
-      </g>
-      <path d="M420 9q6 -6 12 0q6 -6 12 0 M455 23q5 -5 10 0q5 -5 10 0" fill="none" stroke="#779eaf" stroke-width="1.3"/>
+      <path d="M425 16q9 -9 18 0q9 -9 18 0 M397 34q6 -6 12 0q6 -6 12 0" fill="none" stroke="#76adcb" stroke-width="2" stroke-linecap="round"/>
     </svg>
 
     <h1 class="home-greeting">
