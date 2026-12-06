@@ -390,6 +390,20 @@ html[data-theme="dark"] .home-card-wave { opacity: .25; }
       </defs>
       <path d="M0 88 Q90 84 160 91 T290 80 Q370 68 500 82 L500 120H0Z" fill="url(#sea-depth)"/>
       <path d="M0 94 Q100 83 190 98 T350 91 T500 92 L500 108 Q400 99 320 107 T150 104Z" fill="url(#sea-fade)"/>
+      <!-- Small leaping fish and water ripples -->
+      <g fill="#6fa8c9" opacity=".85">
+        <g transform="translate(208 69) rotate(-32)">
+          <path d="M-12 0C-5-7 7-7 15 0C7 6-5 6-12 0L-21-6L-19 0L-21 6Z M-3-4L3-9L7-4Z"/>
+          <circle cx="10" cy="-1" r=".9" fill="#e6f2f7"/>
+        </g>
+        <g transform="translate(265 53) rotate(24) scale(.65)">
+          <path d="M-12 0C-5-7 7-7 15 0C7 6-5 6-12 0L-21-6L-19 0L-21 6Z M-3-4L3-9L7-4Z"/>
+          <circle cx="10" cy="-1" r=".9" fill="#e6f2f7"/>
+        </g>
+      </g>
+      <g fill="none" stroke="#8ebfda" stroke-width="1.4" stroke-linecap="round" opacity=".75">
+        <path d="M184 88q8-3 17 0m-13 4q12-3 23 0M192 84l-4-5m9 3 1-6M278 83q9-3 18 0m-13 4q10-2 20 0M286 78l3-5"/>
+      </g>
       <g transform="translate(335 15)" fill="#6fa8c9" stroke-linejoin="round">
         <path d="M0 65 Q17 70 34 68 L91 65 82 79 Q42 85 12 77Z"/>
         <path d="M28 64V49H57L68 64Z M58 55H74L80 65H65Z"/>
