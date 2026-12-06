@@ -41,6 +41,8 @@ redirect_from:
 
 .home-hero {
   max-width: 1080px;
+  position: relative;
+  isolation: isolate;
   margin: 0 0 2.8rem;
 }
 
@@ -78,6 +80,11 @@ redirect_from:
   color: var(--home-text);
   font-size: 0.98rem;
   line-height: 1.82;
+}
+
+.home-description:first-of-type {
+  border-left: 4px solid #3199ba;
+  padding-left: 1rem;
 }
 
 .home-description + .home-description {
@@ -122,9 +129,17 @@ redirect_from:
 
 .home-research-item {
   min-width: 0;
-  background: #f0f7fa;
+  background: linear-gradient(140deg, #eaf5fd, #cfe7f8);
+  border: 1px solid var(--home-border);
+  box-shadow: 0 10px 25px rgba(89,136,160,.08);
   border-radius: 12px;
-  padding: 20px;
+  padding: 20px 20px 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.home-research-item:nth-child(2) {
+  background: linear-gradient(140deg, #eef8f9, #d2eeee);
 }
 
 html[data-theme="dark"] .home-research-item {
@@ -224,6 +239,9 @@ html[data-theme="dark"] .home-research-tag {
    ================================================== */
 
 .home-beyond-layout {
+  background: linear-gradient(140deg, #eef8f9, #d2eeee);
+  border-radius: 12px;
+  padding: 20px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 310px;
   gap: 2.1rem;
@@ -287,6 +305,8 @@ html[data-theme="dark"] .home-welcome {
 }
 
 
+html[data-theme="dark"] .home-beyond-layout { background: #29343e; }
+
 /* ==================================================
    Responsive
    ================================================== */
@@ -330,6 +350,31 @@ html[data-theme="dark"] .home-welcome {
   }
 }
 
+.home-seascape {
+  position: absolute;
+  right: 0;
+  top: -1.1rem;
+  width: 42%;
+  height: 100px;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .55;
+}
+.home-card-wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 38px;
+  pointer-events: none;
+  color: #a8d5ec;
+}
+.home-research-item:nth-child(2) .home-card-wave { color: #a4d7d2; }
+html[data-theme="dark"] .home-seascape,
+html[data-theme="dark"] .home-card-wave { opacity: .25; }
+@media (max-width: 48em) {
+  .home-seascape { width: 35%; height: 65px; opacity: .3; }
+}
 </style>
 
 
@@ -338,6 +383,12 @@ html[data-theme="dark"] .home-welcome {
   <!-- Hero -->
 
   <section class="home-hero">
+    <svg class="home-seascape" viewBox="0 0 500 120" aria-hidden="true" preserveAspectRatio="xMaxYMid meet">
+      <path d="M0 95Q100 65 210 92T500 75V120H0Z" fill="#d3e9f3"/>
+      <path d="M0 110Q110 85 230 105T500 94V120H0Z" fill="#b6dbea"/>
+      <g fill="#7eb8d5" transform="translate(365 30)"><path d="M0 38h65l-12 12H12Z M28 0v35H5Z M33 7l25 28H33Z"/><path d="M-2 55q25 6 65 0" fill="none" stroke="#7eb8d5" stroke-width="2"/></g>
+      <path d="M410 20q8 -8 16 0q8 -8 16 0 M450 8q9 -9 18 0q9 -9 18 0" fill="none" stroke="#75b5d6" stroke-width="2"/>
+    </svg>
 
     <h1 class="home-greeting">
       Welcome, I’m
@@ -389,6 +440,7 @@ html[data-theme="dark"] .home-welcome {
           <span class="home-research-tag">Functional Feeds</span>
         </div>
 
+      <svg class="home-card-wave" viewBox="0 0 500 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 45Q80 0 180 40T350 35T500 10V80H0Z" fill="currentColor" opacity=".35"/><path d="M0 60Q90 20 190 60T360 48T500 28V80H0Z" fill="currentColor" opacity=".5"/></svg>
       </article>
 
             <!-- Passive cooling -->
@@ -411,6 +463,7 @@ html[data-theme="dark"] .home-welcome {
           <span class="home-research-tag">Food Preservation</span>
         </div>
 
+      <svg class="home-card-wave" viewBox="0 0 500 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 45Q80 0 180 40T350 35T500 10V80H0Z" fill="currentColor" opacity=".35"/><path d="M0 60Q90 20 190 60T360 48T500 28V80H0Z" fill="currentColor" opacity=".5"/></svg>
       </article>
 
     </div>
