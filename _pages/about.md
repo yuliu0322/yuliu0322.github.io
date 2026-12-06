@@ -390,22 +390,23 @@ html[data-theme="dark"] .home-card-wave { opacity: .25; }
       </defs>
       <path d="M0 88 Q90 84 160 91 T290 80 Q370 68 500 82 L500 120H0Z" fill="url(#sea-depth)"/>
       <path d="M0 94 Q100 83 190 98 T350 91 T500 92 L500 108 Q400 99 320 107 T150 104Z" fill="url(#sea-fade)"/>
-      <!-- Curved leaping fish -->
-      <g fill="#6fa8c9" opacity=".85">
-        <g transform="translate(205 69) rotate(-12)">
-          <path d="M-15 14C-12 5-10-5 0-12C7-17 16-16 20-11C17-6 9-5 3-2C-4 2-8 9-10 15L-4 21L-14 19L-23 24L-20 14Z"/>
-          <path d="M-4-8Q-8-16 2-17L7-14M3-2Q8 5 13 3L10-5"/>
-          <circle cx="15" cy="-12" r="1" fill="#edf6fa"/>
-          <path d="M10-14Q7-10 10-7" fill="none" stroke="#edf6fa" stroke-width=".8" opacity=".8"/>
+      <!-- Three leaping fish, in successive phases of a jump -->
+      <g fill="#78abc7" opacity=".76">
+        <g transform="translate(174 65) rotate(-48)">
+          <path d="M-12 2 Q-5 -8 5 -6 Q12 -5 16 0 Q10 5 3 5 Q-5 5 -12 3 L-21 9 L-18 1 L-21 -6Z"/>
+          <path d="M-5 -5 L0 -10 L5 -6 M0 4 L-5 9 L7 4"/>
         </g>
-        <g transform="translate(270 54) rotate(63) scale(.67)">
-          <path d="M-15 14C-12 5-10-5 0-12C7-17 16-16 20-11C17-6 9-5 3-2C-4 2-8 9-10 15L-4 21L-14 19L-23 24L-20 14Z"/>
-          <path d="M-4-8Q-8-16 2-17L7-14M3-2Q8 5 13 3L10-5"/>
-          <circle cx="15" cy="-12" r="1" fill="#edf6fa"/>
+        <g transform="translate(224 48) rotate(8) scale(.85)">
+          <path d="M-12 3 Q-5 -7 5 -5 Q12 -3 16 2 Q9 6 2 3 Q-5 0 -12 5 L-20 12 L-18 4 L-23 -2Z"/>
+          <path d="M-4 -4 L1 -9 L5 -5 M1 3 L-3 8 L8 5"/>
+        </g>
+        <g transform="translate(276 67) rotate(51) scale(.68)">
+          <path d="M-12 0 Q-5 -7 5 -5 Q12 -3 16 2 Q9 7 2 4 Q-5 2 -12 2 L-21 8 L-18 0 L-21 -7Z"/>
+          <path d="M-5 -5 L0 -9 L5 -5 M0 4 L-4 8 L7 5"/>
         </g>
       </g>
-      <g fill="none" stroke="#8ebfda" stroke-width="1.2" stroke-linecap="round" opacity=".8">
-        <path d="M180 94q12-4 25 0m-20 4q14-3 26 0M190 88l-5-5m11 3 1-6M278 83q9-3 18 0m-13 4q10-2 20 0M286 78l3-5"/>
+      <g fill="none" stroke="#8ebfda" stroke-width="1" stroke-linecap="round" opacity=".65">
+        <path d="M151 91q10-3 21 0m-16 4q11-2 23 0m-19-9-3-5m8 4 2-6M274 83q9-3 19 0m-15 4q10-2 20 0m-14-9 3-4"/>
       </g>
       <!-- Coastal fishing vessel -->
       <g transform="translate(335 15)" stroke-linejoin="round">
