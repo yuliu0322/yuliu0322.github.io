@@ -105,8 +105,34 @@ html:not([data-theme="dark"]) {
     color: #36586b;
   }
 }
-html[data-theme="dark"] .masthead { background: var(--global-bg-color); }
-html[data-theme="dark"] .sidebar > div[itemscope] { background: #303e49; }
+html[data-theme="dark"] {
+  --global-bg-color: #172633;
+  --global-text-color: #e5edf4;
+  --global-text-color-light: #a9bdcc;
+  --global-border-color: #405567;
+  min-height: 100%;
+  background: linear-gradient(110deg, #172633, #1c2d3b 58%, #192a38) fixed;
+  body { min-height: 100vh; background: transparent; }
+  .masthead {
+    background: transparent !important;
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    border-bottom: 0;
+    box-shadow: none;
+    &::after { display: none; }
+  }
+  .masthead__inner-wrap, .masthead__menu, #site-nav,
+  .masthead__menu-item, .greedy-nav, .greedy-nav .visible-links {
+    background: transparent;
+    border-bottom: 0;
+    box-shadow: none;
+  }
+  #site-nav .masthead__menu-item.selected > a {
+    background: #30495c;
+    color: #d5eaf5;
+  }
+  .sidebar > div[itemscope] { background: #24394a; }
+}
 
 /* Tablet and desktop: profile beside content */
 
