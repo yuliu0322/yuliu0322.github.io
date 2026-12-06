@@ -133,7 +133,7 @@ redirect_from:
   border: 1px solid var(--home-border);
   box-shadow: 0 10px 25px rgba(89,136,160,.08);
   border-radius: 12px;
-  padding: 20px 20px 48px;
+  padding: 20px 20px 82px;
   position: relative;
   overflow: hidden;
 }
@@ -360,6 +360,18 @@ html[data-theme="dark"] .home-beyond-layout { background: #29343e; }
   pointer-events: none;
   opacity: .65;
 }
+.home-card-art {
+  position: absolute;
+  right: 14px;
+  bottom: 13px;
+  width: 142px;
+  max-width: 48%;
+  height: 53px;
+  color: #6babc7;
+  opacity: .65;
+  pointer-events: none;
+}
+.home-research-item:nth-child(2) .home-card-art { color: #65a9a0; }
 .home-card-wave {
   position: absolute;
   bottom: 0;
@@ -477,6 +489,11 @@ html[data-theme="dark"] .home-card-wave { opacity: .25; }
         </div>
 
       <svg class="home-card-wave" viewBox="0 0 500 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 45Q80 0 180 40T350 35T500 10V80H0Z" fill="currentColor" opacity=".35"/><path d="M0 60Q90 20 190 60T360 48T500 28V80H0Z" fill="currentColor" opacity=".5"/></svg>
+      <svg class="home-card-art" viewBox="0 0 180 65" aria-hidden="true" fill="currentColor">
+  <g transform="translate(4 13)"><path d="M24 43C13 39 0 23 5 13C8 7 14 8 18 11C20 0 29 0 33 10C41 4 49 10 47 18C55 22 43 38 29 43Z"/><path d="M25 40L13 17M26 40L25 9M28 40L39 16" fill="none" stroke="#eaf5fd" stroke-width="1.6" opacity=".7"/></g>
+  <g transform="translate(60 4)"><path d="M35 10C15 4 1 17 5 33C8 46 24 50 34 40L24 34C17 40 11 31 16 24C20 18 30 19 35 24L46 20Z"/><path d="M34 40L46 37L43 48L34 46L28 53L24 44Z"/><path d="M39 15Q55 0 62 9M40 17Q57 9 65 17M15 22L9 17M14 29L6 28M17 36L10 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="36" cy="16" r="1.5" fill="#eaf5fd"/></g>
+  <g transform="translate(118 20)"><path d="M0 15Q20 -4 43 12L57 3L54 16L57 29L43 21Q20 38 0 15Z"/><path d="M17 7L26 0L34 7M20 24L29 31L34 23"/><circle cx="10" cy="13" r="1.8" fill="#eaf5fd"/><path d="M17 9Q22 15 17 22" fill="none" stroke="#eaf5fd" opacity=".7"/></g>
+</svg>
       </article>
 
             <!-- Passive cooling -->
@@ -500,6 +517,11 @@ html[data-theme="dark"] .home-card-wave { opacity: .25; }
         </div>
 
       <svg class="home-card-wave" viewBox="0 0 500 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 45Q80 0 180 40T350 35T500 10V80H0Z" fill="currentColor" opacity=".35"/><path d="M0 60Q90 20 190 60T360 48T500 28V80H0Z" fill="currentColor" opacity=".5"/></svg>
+      <svg class="home-card-art" viewBox="0 0 180 65" aria-hidden="true" fill="currentColor">
+  <g transform="translate(4 8)"><path d="M25 13C4 8 1 25 12 40Q25 58 38 40C49 25 46 8 25 13Z"/><path d="M25 15L12 7L22 8L25 0L29 8L40 6L31 16Z"/><g fill="#eef8f9" opacity=".8"><ellipse cx="15" cy="24" rx="1.3" ry="2"/><ellipse cx="26" cy="22" rx="1.3" ry="2"/><ellipse cx="36" cy="25" rx="1.3" ry="2"/><ellipse cx="20" cy="34" rx="1.3" ry="2"/><ellipse cx="31" cy="34" rx="1.3" ry="2"/><ellipse cx="25" cy="43" rx="1.3" ry="2"/></g></g>
+  <g transform="translate(60 14)"><path d="M25 12C8 3 0 19 4 33C8 51 43 51 48 33C53 17 42 5 25 12Z"/><path d="M25 15L10 8L22 9L25 0L29 9L41 7L32 15L26 12Z"/><path d="M12 23Q8 32 15 37" stroke="#eef8f9" fill="none" stroke-width="2" opacity=".6"/></g>
+  <g transform="translate(121 4)"><path d="M27 55C10 47 0 33 5 23C0 11 12 6 20 12C20 0 36 0 39 12C51 5 59 18 51 29C58 42 39 51 27 55Z"/><path d="M27 54L28 12M27 42L13 26M28 36L43 21M27 49L42 38" stroke="#eef8f9" stroke-width="1.8" fill="none" opacity=".75"/></g>
+</svg>
       </article>
 
     </div>
