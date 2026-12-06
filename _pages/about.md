@@ -262,25 +262,26 @@ html[data-theme="dark"] .home-research-tag {
 
 .home-interest-cloud {
   display: grid;
-  grid-template-columns: max-content max-content;
-  gap: 12px 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
   align-content: start;
   align-self: start;
-  border-left: 1px solid var(--home-border);
-  padding-left: 1rem;
 }
 
 .home-interest {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 9px 13px;
+  padding: 9px 10px;
   color: var(--home-navy);
-  border: 1px solid var(--home-border);
+  border: 1px solid rgba(120, 166, 190, .12);
   border-radius: 999px;
-  background: var(--home-surface);
+  background: linear-gradient(145deg, rgba(255,255,255,.12), transparent), var(--home-chip-surface, #eaf4fc);
+  box-shadow: 0 3px 9px rgba(72, 124, 155, .09);
   font-size: 0.78rem;
   font-weight: 660;
+  min-width: 0;
 }
 
 .home-interest svg {
@@ -305,6 +306,7 @@ html[data-theme="dark"] .home-welcome {
   --home-muted: #aeb9c4;
   --home-blue-dark: #69c8e2;
   --home-surface: #343a40;
+  --home-chip-surface: #343a40;
   --home-border: #4c5661;
 }
 
