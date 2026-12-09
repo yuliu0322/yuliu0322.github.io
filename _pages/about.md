@@ -279,15 +279,15 @@ html[data-theme="dark"] .home-research-tag {
   gap: 8px;
   padding: 9px 10px;
   color: var(--home-navy);
-  border: 1px solid rgba(120, 166, 190, .12);
+  border: none;
   border-radius: 999px;
-  background: linear-gradient(145deg, rgba(255,255,255,.12), transparent), var(--home-chip-surface, #eaf4fc);
-  box-shadow: 0 3px 9px rgba(72, 124, 155, .09);
+  background: var(--home-chip-surface, #eaf4fc);
+  box-shadow: none;
   font-size: 0.78rem;
   font-weight: 660;
   min-width: 0;
 }
-
+  
 .home-interest svg {
   width: 17px;
   height: 17px;
