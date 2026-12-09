@@ -12,6 +12,16 @@ description: "Peer-reviewed journal articles, book chapters, and patents by Yu L
   --pub-dark: #233044;
   --pub-gold: #52adc8;
   --pub-gold-hover: #3f8196;
+  --pub-muted: #64748b;
+  --pub-border: #d8e0e8;
+  --pub-button-bg: #d4e8f0;
+  --pub-button-text: #24566d;
+  --pub-button-hover: #bddce8;
+  --pub-filter-bg: #34778e;
+  --pub-filter-text: #ffffff;
+  --pub-filter-hover: #286377;
+  --pub-option-bg: #e8f1f5;
+  --pub-option-text: #24566d;
 }
   
 /* General layout */
@@ -105,8 +115,9 @@ description: "Peer-reviewed journal articles, book chapters, and patents by Yu L
   padding: 0 18px !important;
   border: 0 !important;
   border-radius: 10px !important;
-  background: var(--pub-gold) !important;
-  color: #ffffff !important;
+  background: var(--pub-filter-bg) !important;
+  color: var(--pub-filter-text) !important;
+  box-shadow: none !important;
   font: inherit;
   font-size: 16px !important;
   font-weight: 600 !important;
@@ -116,7 +127,7 @@ description: "Peer-reviewed journal articles, book chapters, and patents by Yu L
 
 #publication-filter-button.publication-filter-button:hover,
 #publication-filter-button.publication-filter-button[aria-expanded="true"] {
-  background: var(--pub-gold-hover) !important;
+  background: var(--pub-filter-hover) !important;
 }
 
 #publication-filter-button.publication-filter-button svg {
@@ -124,7 +135,7 @@ description: "Peer-reviewed journal articles, book chapters, and patents by Yu L
   width: 21px !important;
   min-width: 21px !important;
   height: 21px !important;
-  color: #ffffff !important;
+  color: currentColor !important;
 }
 
 /* Filter panel */
@@ -176,10 +187,11 @@ button.publication-filter-option {
   box-sizing: border-box !important;
   margin: 0 !important;
   padding: 0 17px !important;
-  border: 1px solid transparent !important;
+  border: none !important;
   border-radius: 999px !important;
-  background: #ffffff !important;
-  color: #35435a !important;
+  background: var(--pub-option-bg) !important;
+  color: var(--pub-option-text) !important;
+  box-shadow: none !important;
   font: inherit;
   font-size: 15px !important;
   line-height: 1 !important;
@@ -187,13 +199,17 @@ button.publication-filter-option {
 }
 
 button.publication-filter-option:hover {
-  border-color: var(--pub-gold) !important;
+  background: var(--pub-button-hover) !important;
+  color: var(--pub-button-text) !important;
 }
 
 button.publication-filter-option.is-active {
-  border-color: var(--pub-gold) !important;
-  background: var(--pub-gold) !important;
-  color: #ffffff !important;
+  background: var(--pub-filter-bg) !important;
+  color: var(--pub-filter-text) !important;
+}
+
+button.publication-filter-option.is-active:hover {
+  background: var(--pub-filter-hover) !important;
 }
 
 /* Publication cards */
@@ -340,10 +356,11 @@ button.publication-filter-option.is-active {
   box-sizing: border-box;
   margin: 0;
   padding: 7px 14px;
-  border: 1px solid #cbdce3;
+  border: none !important;
   border-radius: 7px;
-  background: #ffffff;
-  color: #3f8196;
+  background: var(--pub-button-bg) !important;
+  color: var(--pub-button-text) !important;
+  box-shadow: none !important;
   font: inherit;
   font-size: 0.8rem;
   font-weight: 700;
@@ -357,15 +374,21 @@ button.publication-filter-option.is-active {
 .archive button.publication-action-button:hover,
 .archive button.publication-action-button:focus-visible,
 .archive .summary-toggle[aria-expanded="true"] {
-  border-color: var(--pub-blue);
-  background: var(--pub-blue);
-  color: #ffffff;
+  background: var(--pub-button-hover) !important;
+  color: var(--pub-button-text) !important;
   text-decoration: none;
 }
 
-.publication-action-button:focus-visible {
-  outline: 3px solid rgba(82, 173, 200, 0.2);
-  outline-offset: 2px;
+.archive button.summary-toggle[aria-expanded="true"] {
+  background: var(--pub-filter-bg) !important;
+  color: var(--pub-filter-text) !important;
+}
+
+.archive .publication-action-button:focus-visible,
+#publication-filter-button.publication-filter-button:focus-visible,
+button.publication-filter-option:focus-visible {
+  outline: 2px solid var(--pub-blue) !important;
+  outline-offset: 3px;
 }
 
 .summary-toggle-icon {
@@ -425,17 +448,22 @@ html[data-theme="dark"] {
   --pub-gold-hover: #49a8c4;
   --pub-muted: #aeb9c4;
   --pub-border: #4c5661;
+  --pub-button-bg: #426579;
+  --pub-button-text: #f1f5f8;
+  --pub-button-hover: #355568;
+  --pub-filter-bg: #426579;
+  --pub-filter-text: #f1f5f8;
+  --pub-filter-hover: #355568;
+  --pub-option-bg: #404b55;
+  --pub-option-text: #d6dde5;
 }
 
-html[data-theme="dark"] #publication-search.publication-search,
-html[data-theme="dark"] button.publication-filter-option,
-html[data-theme="dark"] .publication-action-button {
+html[data-theme="dark"] #publication-search.publication-search {
   background: #343a40 !important;
   color: #d6dde5 !important;
 }
 
-html[data-theme="dark"] #publication-search.publication-search:focus,
-html[data-theme="dark"] button.publication-filter-option:hover {
+html[data-theme="dark"] #publication-search.publication-search:focus {
   border-color: var(--pub-blue) !important;
 }
 
@@ -446,15 +474,6 @@ html[data-theme="dark"] .publication-search-icon {
 html[data-theme="dark"] .publication-filter-panel {
   border: none;
   background: #30363c;
-}
-
-html[data-theme="dark"] button.publication-filter-option.is-active,
-html[data-theme="dark"] .publication-action-button:hover,
-html[data-theme="dark"] .publication-action-button:focus-visible,
-html[data-theme="dark"] .summary-toggle[aria-expanded="true"] {
-  border-color: var(--pub-blue) !important;
-  background: var(--pub-blue) !important;
-  color: #172b34 !important;
 }
 
 html[data-theme="dark"] .publication-card {
