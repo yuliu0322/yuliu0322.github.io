@@ -15,13 +15,11 @@ author_profile: true
   --experience-muted: #7a8491;
   --experience-border: #dfe5eb;
   --experience-soft: #eef2f5;
-
-  --experience-tag-bg: #dcecf3;
+  --experience-tag-bg: #d4e8f0;
   --experience-tag-text: #24566d;
-  --experience-tag-border: #b7d6e3;
 }
 
-/* Dark Mode */
+/* ===== Dark Mode ===== */
 
 html[data-theme="dark"] {
   --experience-blue: #65c2dd;
@@ -30,10 +28,8 @@ html[data-theme="dark"] {
   --experience-muted: #aeb9c4;
   --experience-border: #4c5661;
   --experience-soft: #394b59;
-
-  --experience-tag-bg: #263f4e;
+  --experience-tag-bg: #304e60;
   --experience-tag-text: #b5deed;
-  --experience-tag-border: #426779;
 }
 
 /* ===== Page & Items ===== */
@@ -172,15 +168,16 @@ html[data-theme="dark"] {
   display: inline-flex;
   align-items: center;
   padding: 0.32rem 0.7rem;
-  border: 1px solid var(--experience-tag-border);
+  border: none;
   border-radius: 5px;
   background-color: var(--experience-tag-bg);
   color: var(--experience-tag-text);
   font-size: 0.76rem;
   font-weight: 500;
   line-height: 1.4;
+  box-shadow: none;
 }
-  
+
 /* ===== Mobile ===== */
 
 @media (max-width: 600px) {
