@@ -213,10 +213,14 @@ html[data-theme="dark"] .home-research-item:nth-child(2) {
   color: var(--home-navy);
   border: none;
   border-radius: 999px;
-  background: var(--home-chip-surface, #eaf4fc);
+  background: #bdd9eb;
   font-size: 0.66rem;
   font-weight: 650;
   line-height: 1.5;
+}
+
+.home-research-item:nth-child(2) .home-research-tag {
+  background: #bcdedc;
 }
 
 html[data-theme="dark"] .home-research-title {
@@ -225,7 +229,11 @@ html[data-theme="dark"] .home-research-title {
 
 html[data-theme="dark"] .home-research-tag {
   border: none;
-  background: var(--home-chip-surface);
+  background: #365267;
+}
+
+html[data-theme="dark"] .home-research-item:nth-child(2) .home-research-tag {
+  background: #36565b;
 }
 
 /* Use the actual research section width, including when a sidebar is present. */
