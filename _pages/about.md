@@ -213,6 +213,7 @@ html[data-theme="dark"] .home-research-item:nth-child(2) {
   color: var(--home-navy);
   border: none;
   border-radius: 999px;
+  background: rgba(255, 255, 255, 0.65);
   font-size: 0.66rem;
   font-weight: 650;
   line-height: 1.5;
@@ -224,6 +225,7 @@ html[data-theme="dark"] .home-research-title {
 
 html[data-theme="dark"] .home-research-tag {
   border: none;
+  background: rgba(255, 255, 255, 0.10);
 }
 
 /* Use the actual research section width, including when a sidebar is present. */
