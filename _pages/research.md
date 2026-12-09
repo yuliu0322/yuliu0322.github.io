@@ -201,7 +201,7 @@ author_profile: true
   gap: 7px;
   padding: 7px 10px;
   color: var(--research-ink);
-  border: 1px solid rgba(72, 169, 197, 0.19);
+  border: none;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.94);
   box-shadow: 0 6px 16px rgba(35, 55, 75, 0.08);
@@ -580,7 +580,7 @@ html[data-theme="dark"] .research-page {
 
 html[data-theme="dark"] .research-overview-node {
   color: #d8e1e8;
-  border-color: #52606a;
+  border-color: none;
   background: rgba(52, 58, 64, 0.94);
 }
 
