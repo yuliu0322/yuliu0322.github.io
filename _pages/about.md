@@ -213,16 +213,16 @@ html[data-theme="dark"] .home-research-item:nth-child(2) {
   color: var(--home-navy);
   border: none;
   border-radius: 999px;
-  background: #ccdfed;
+  background: #c5dff1;
   font-size: 0.66rem;
   font-weight: 650;
   line-height: 1.5;
 }
 
 .home-research-item:nth-child(2) .home-research-tag {
-  background: #cfe4e3;
+  background: #c5e3e2;
 }
-
+  
 html[data-theme="dark"] .home-research-title {
   box-shadow: inset 0 -0.3em 0 rgba(105, 200, 226, 0.22);
 }
