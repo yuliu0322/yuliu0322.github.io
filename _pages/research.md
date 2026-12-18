@@ -860,7 +860,7 @@ html[data-theme="dark"] .research-topics li {
 <div class="research-intro-body">
 <div class="research-intro-content">
 <p class="research-intro-text">
-To answer this question, my research focuses on understanding and improving aquatic food quality, from aquaculture production to post-harvest preservation. I first examined how environmental conditions shape the health, metabolism, and product quality of aquatic animals. Building on these findings, I am now developing disease-prevention strategies, including PLGA-based oral delivery systems for antigens and immunostimulants derived from probiotics. On the post-harvest side, I characterized how processing and storage affect seafood freshness, biochemical composition, and flavor, and I am developing bio-based passive cooling materials to extend shelf life without energy-intensive refrigeration. Together, this work seeks to deliver safer, fresher, and more sustainably produced food from farm to table.
+To answer this question, my research focuses on understanding and improving aquatic food quality, from aquaculture production to post-harvest preservation. I first examined how environmental conditions shape the health, metabolism, and product quality of aquatic animals. Building on these findings, I am now developing disease-prevention strategies, including oral delivery systems for antigens and immunostimulants derived from probiotics. On the post-harvest side, I characterized how processing and storage affect seafood freshness, biochemical composition, and flavor, and I am developing bio-based passive cooling materials to extend shelf life without energy-intensive refrigeration. Together, this work seeks to deliver safer, fresher, and more sustainably produced food from farm to table.
         </p>
 </div>
 <div aria-label="Four research areas supporting seafood sustainability" class="research-overview-visual" role="img">
@@ -948,7 +948,7 @@ Disease remains a major challenge in aquaculture, and feed-based delivery offers
 <div class="research-work"><h3 class="research-subheading">
           1) What I work on
         </h3><p> 
-Currently, I am developing PLGA-based oral delivery systems to encapsulate probiotics, antigens, and phytochemicals for coating on extruded aquafeeds. These systems are intended to protect the encapsulated cargo during storage and enable controlled release in the digestive tract. By integrating formulation design, physicochemical characterization, stability evaluation, release characterization, and <i>in vivo</i> evaluation, this work aims to support the development of feed-compatible oral vaccines and functional aquafeeds for sustainable aquaculture.
+I am currently developing oral delivery systems, such as microparticles and nanoparticles, to encapsulate probiotics, antigens, and phytochemicals for coatings on extruded aquafeeds. These systems are intended to protect the encapsulated cargo during storage and enable controlled release in the digestive tract. By integrating formulation design, physicochemical characterization, stability evaluation, release characterization, and <i>in vivo</i> evaluation, this work aims to support the development of feed-compatible oral vaccines and functional aquafeeds for sustainable aquaculture.
         </p></div>
 <div class="research-why"><h3 class="research-subheading">
           2) Why it matters
