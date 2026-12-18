@@ -511,7 +511,7 @@ html[data-theme="dark"] .home-seascape { opacity: .55; }
         </div>
 
         <p class="home-research-text">
-          Developing Oral delivery systems that protect vaccines and
+          Developing oral delivery systems that protect vaccines and
           immunostimulants during digestive transit and deliver them to
           immune-responsive sites.
         </p>
